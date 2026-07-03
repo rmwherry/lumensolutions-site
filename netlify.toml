@@ -3,3 +3,13 @@
 
 [functions]
   node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/resume.html"
+  to = "/about-richard.html"
+  status = 301
+
+[[redirects]]
+  from = "/about.html"
+  to = "/about-lumen.html"
+  status = 301
