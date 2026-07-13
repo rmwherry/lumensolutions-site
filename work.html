@@ -269,26 +269,6 @@ nav {
 }
 .work-card.pipeline:hover { opacity: 1; }
 
-/* ── PLACEHOLDER ── */
-.work-placeholder {
-  background: var(--card-bg);
-  border: 1px dashed var(--card-border);
-  border-radius: 14px;
-  padding: 26px 40px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-  opacity: 0.35;
-}
-.work-placeholder-text {
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--text-tag);
-}
-
 /* ── CTA ── */
 .cta-inner {
   max-width: 1100px;
@@ -432,6 +412,27 @@ footer {
   <!-- PIPELINE -->
   <div class="section-rule" style="margin-top: 56px;"></div>
   <span class="section-label">In Motion</span>
+
+  <!-- LUMENSEEK -->
+  <div class="work-card pipeline">
+    <div class="work-card-header">
+      <div>
+        <p class="work-org">Internal Build &middot; Lumen Solutions LLC</p>
+        <h2 class="work-title">LumenSeek &mdash; AI-Native Job Search Engine</h2>
+      </div>
+      <div class="work-stat">
+        <span class="work-stat-num">216</span>
+        <span class="work-stat-label">positions scored<br>past the research gate</span>
+      </div>
+    </div>
+    <p class="work-body">Built to solve a real problem: the job search itself. LumenSeek runs Claude-API scoring across a live sourcing pipeline &mdash; parallel intake lanes feeding a single position board, every row researched and scored before it's worth a human's attention.</p>
+    <p class="work-body">We run our own tooling on ourselves. The same architecture that scores a job posting is the architecture behind every other build in this practice.</p>
+    <div class="work-tags">
+      <span class="work-tag">Claude API</span>
+      <span class="work-tag">Agentic Scoring</span>
+      <span class="work-tag">Internal Tooling</span>
+    </div>
+  </div>
 
   <div class="work-card pipeline">
     <div class="work-card-header">
