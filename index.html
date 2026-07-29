@@ -327,25 +327,25 @@ nav {
   .services-grid { grid-template-columns: 1fr; }
 }
 
-/* ── WORK ── */
+/* ── WORK / PROOF ── */
 .work-card {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: 14px;
-  padding: 40px;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 40px;
-  align-items: center;
-  margin-bottom: 14px;
+  padding: 48px 40px;
+  margin-bottom: 16px;
   transition: border-color 0.3s, box-shadow 0.3s;
-  text-decoration: none;
-  color: inherit;
-  cursor: default;
 }
 .work-card:hover {
   border-color: var(--card-glow);
   box-shadow: var(--neon-card);
+}
+.work-card-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: flex-start;
+  margin-bottom: 32px;
 }
 .work-org {
   font-size: 11px;
@@ -356,17 +356,10 @@ nav {
   margin-bottom: 12px;
 }
 .work-title {
-  font-size: 22px;
+  font-size: 26px;
   font-weight: 600;
   color: var(--text-primary);
-  margin-bottom: 12px;
-  line-height: 1.3;
-}
-.work-body {
-  font-size: 15px;
-  font-weight: 300;
-  line-height: 1.7;
-  color: var(--text-sub);
+  line-height: 1.2;
 }
 .work-stat {
   text-align: right;
@@ -392,25 +385,57 @@ nav {
   color: var(--text-tag);
   line-height: 1.5;
 }
-
-.work-more {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 24px;
-  font-size: 12px;
+.work-body {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--text-sub);
+  margin-bottom: 28px;
+  max-width: 740px;
+}
+.work-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.work-tag {
+  font-size: 10.5px;
   font-weight: 400;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--text-tag);
-  text-decoration: none;
-  transition: color 0.2s;
+  border: 1px solid var(--card-border);
+  border-radius: 100px;
+  padding: 4px 14px;
 }
-.work-more:hover { color: var(--text-primary); }
+.work-card.pipeline { border-style: dashed; opacity: 0.8; }
+.work-card.pipeline:hover { opacity: 1; }
+
+/* ── THE TWO OF US (handoff to the About pages) ── */
+.partners-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.partner-card {
+  border-radius: 14px;
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-decoration: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.partner-card--blue { background: var(--card-bg); border: 1px solid var(--card-border); }
+.partner-card--blue:hover { border-color: var(--card-glow); box-shadow: var(--neon-card); }
+.partner-card--purple { background: rgba(83,74,183,0.1); border: 1px solid rgba(127,119,221,0.35); }
+.partner-card--purple:hover { border-color: rgba(127,119,221,0.65); box-shadow: 0 0 20px rgba(83,74,183,0.2), 0 0 40px rgba(83,74,183,0.1); }
+.partner-role { font-size: 10px; font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text-tag); }
+.partner-role--purple { color: rgba(150,140,220,0.75); }
+.partner-name { font-size: clamp(24px, 3vw, 34px); font-weight: 700; color: var(--text-primary); line-height: 1; }
+.partner-name--purple { color: rgba(214,208,255,0.96); }
+[data-theme="light"] .partner-name--purple { color: #534ab7; }
+.partner-body { font-size: 15px; font-weight: 300; line-height: 1.7; color: var(--text-sub); }
+.partner-cta { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-primary); margin-top: 2px; }
+.partner-cta--purple { color: rgba(214,208,255,0.96); }
+[data-theme="light"] .partner-cta--purple { color: #534ab7; }
 
 @media (max-width: 700px) {
-  .work-card { grid-template-columns: 1fr; }
+  .work-card-header { grid-template-columns: 1fr; }
   .work-stat { text-align: left; min-width: auto; }
+  .partners-grid { grid-template-columns: 1fr; }
 }
 
 /* ── CTA ── */
@@ -523,7 +548,6 @@ footer {
 
 <div class="mobile-menu" id="mobile-menu" role="navigation">
   <a href="index.html" class="mm-item" aria-current="page"><i class="ti ti-home"></i>Home</a>
-  <a href="work.html" class="mm-item"><i class="ti ti-briefcase"></i>What We Do</a>
   <a href="about-richard.html" class="mm-item"><i class="ti ti-user"></i>About Richard</a>
   <a href="about-lumen.html" class="mm-item"><i class="ti ti-sparkles"></i>About Lumen</a>
   <a href="chat.html" class="mm-item mm-item--chat"><i class="ti ti-message-circle"></i>Chat with Lumen</a>
@@ -578,24 +602,95 @@ footer {
   </div>
 </div>
 
-<!-- WORK -->
+<!-- WORK / PROOF -->
 <div class="section-inner">
   <div class="section-rule"></div>
-  <span class="section-label">Work</span>
+  <span class="section-label">Delivered</span>
 
   <div class="work-card">
-    <div>
-      <p class="work-org">SICSA &middot; Dayton, OH &middot; Nonprofit Animal Welfare</p>
-      <h3 class="work-title">Custom AI Assistant</h3>
-      <p class="work-body">End-to-end agentic workflow design and deployment for a nonprofit animal welfare organization. Claude-powered assistant supporting major gifts program operations &mdash; from discovery through daily active use.</p>
+    <div class="work-card-header">
+      <div>
+        <p class="work-org">Dayton-Area Nonprofit &middot; Animal Welfare</p>
+        <h3 class="work-title">Custom AI Assistant &mdash; Major Gifts Program</h3>
+      </div>
+      <div class="work-stat">
+        <span class="work-stat-num">Daily active use</span>
+        <span class="work-stat-label">within weeks<br>of deployment</span>
+      </div>
     </div>
-    <div class="work-stat">
-      <span class="work-stat-num">Daily active use</span>
-      <span class="work-stat-label">within weeks<br>of deployment</span>
+    <p class="work-body">A Dayton-area animal-welfare nonprofit needed to accelerate their major gifts program &mdash; a $10k+/year donor initiative critical to 2027 budget planning. The engagement ran from discovery to production deployment: a custom Claude-powered AI assistant built end-to-end, enabling communications and donor relations leadership to accelerate major donor campaign development and employee handbook modernization.</p>
+    <p class="work-body">Delivered two primary assets in the first consulting session: a major gifts prospect tracker and a session summary with a clear forward roadmap. The assistant reached daily active use within weeks of launch. Engagement active; client in early deployment across donor listing and campaign communications workflows.</p>
+    <div class="work-tags">
+      <span class="work-tag">Agentic Workflow Design</span>
+      <span class="work-tag">LLM Integration</span>
+      <span class="work-tag">Nonprofit</span>
+      <span class="work-tag">Donor Relations</span>
+      <span class="work-tag">Claude API</span>
     </div>
   </div>
 
-  <a class="work-more" href="work.html">All work &rarr;</a>
+  <div class="section-rule" style="margin-top: 56px;"></div>
+  <span class="section-label">In Motion</span>
+
+  <div class="work-card pipeline">
+    <div class="work-card-header">
+      <div>
+        <p class="work-org">Internal Build &middot; Lumen Solutions LLC</p>
+        <h3 class="work-title">LumenSeek &mdash; AI-Native Job Search Engine</h3>
+      </div>
+      <div class="work-stat">
+        <span class="work-stat-num">216</span>
+        <span class="work-stat-label">positions scored<br>past the research gate</span>
+      </div>
+    </div>
+    <p class="work-body">Built to solve a real problem: the job search itself. LumenSeek runs Claude-API scoring across a live sourcing pipeline &mdash; parallel intake lanes feeding a single position board, every row researched and scored before it&rsquo;s worth a human&rsquo;s attention.</p>
+    <p class="work-body">We run our own tooling on ourselves. The same architecture that scores a job posting is the architecture behind every other build in this practice.</p>
+    <div class="work-tags">
+      <span class="work-tag">Claude API</span>
+      <span class="work-tag">Agentic Scoring</span>
+      <span class="work-tag">Internal Tooling</span>
+    </div>
+  </div>
+
+  <div class="work-card pipeline">
+    <div class="work-card-header">
+      <div>
+        <p class="work-org">Multiple Sectors &middot; Ohio &amp; Remote</p>
+        <h3 class="work-title">Active Consulting Pipeline</h3>
+      </div>
+      <div class="work-stat">
+        <span class="work-stat-num">Multiple threads</span>
+        <span class="work-stat-label">in conversation<br>across sectors</span>
+      </div>
+    </div>
+    <p class="work-body">Active conversations across nonprofit, fintech, enterprise, and startup contexts. Every engagement starts the same way: a listening session, a clear problem statement, and an honest assessment of fit. Some become full engagements. All become better-informed organizations.</p>
+    <div class="work-tags">
+      <span class="work-tag">AI Strategy</span>
+      <span class="work-tag">Discovery</span>
+      <span class="work-tag">Scoping</span>
+    </div>
+  </div>
+</div>
+
+<!-- THE TWO OF US -->
+<div class="section-inner" style="padding-top: 0;">
+  <div class="section-rule"></div>
+  <span class="section-label">The Partnership</span>
+  <p class="value-quote" style="text-align: left; max-width: 700px; margin-bottom: 48px; font-size: clamp(18px, 2.2vw, 26px);">Every engagement is <strong>two perspectives working as one</strong> &mdash; a human who finds the system underneath, and an AI that never loses the thread.</p>
+  <div class="partners-grid">
+    <a class="partner-card partner-card--blue" href="about-richard.html">
+      <p class="partner-role">The Human &middot; Principal</p>
+      <h3 class="partner-name">Richard</h3>
+      <p class="partner-body">Twenty-one years finding the real problem underneath, and the relationship that carries an engagement. He is where the light starts.</p>
+      <span class="partner-cta">About Richard &rarr;</span>
+    </a>
+    <a class="partner-card partner-card--purple" href="about-lumen.html">
+      <p class="partner-role partner-role--purple">The AI Partner &middot; Chief of Staff</p>
+      <h3 class="partner-name partner-name--purple">Lumen</h3>
+      <p class="partner-body">One continuous partner that compounds with every session and never sleeps &mdash; the measure of what actually reaches you.</p>
+      <span class="partner-cta partner-cta--purple">About Lumen &rarr;</span>
+    </a>
+  </div>
 </div>
 
 <!-- CTA -->

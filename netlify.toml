@@ -13,3 +13,8 @@
   from = "/about.html"
   to = "/about-lumen.html"
   status = 301
+
+[[redirects]]
+  from = "/work.html"
+  to = "/"
+  status = 301
