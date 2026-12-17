@@ -61,6 +61,17 @@
     <p style="margin-top:28px">Something else? <a href="contact.html" data-dock="message">Tell us anyway</a>. Or see <a href="services.html">all services and prices</a>.</p>
   </div>
 </section>
+<section id="check">
+  <div class="wrap" style="max-width:820px;margin-left:max(0px, calc((100% - var(--wrap)) / 2))">
+    <div class="section-head"><h2>Where do you stand? A two-minute check.</h2><p>Five questions about how your organization handles IT and AI today. You get a result right away, and your answers stay in your browser.</p></div>
+    <form class="check" id="readiness-check" novalidate>
+      <fieldset><legend>Who is accountable for technology decisions?</legend><label class="opt"><input type="radio" name="owner" value="0"> No one in particular. Whoever is closest handles it.</label><label class="opt"><input type="radio" name="owner" value="1"> Someone does it on top of their real job.</label><label class="opt"><input type="radio" name="owner" value="2"> A named person or firm owns it and reports to leadership.</label></fieldset><fieldset><legend>Could you list every technology vendor you pay, with its cost and renewal date?</legend><label class="opt"><input type="radio" name="vendors" value="0"> No. We'd have to dig through invoices.</label><label class="opt"><input type="radio" name="vendors" value="1"> Most of them, from memory.</label><label class="opt"><input type="radio" name="vendors" value="2"> Yes. It's written down and someone keeps it current.</label></fieldset><fieldset><legend>How are staff using AI tools today?</legend><label class="opt"><input type="radio" name="ai" value="0"> We don't know, or they use personal accounts.</label><label class="opt"><input type="radio" name="ai" value="1"> A few people use an approved tool, with no written policy.</label><label class="opt"><input type="radio" name="ai" value="2"> There's an approved tool, a written policy and training.</label></fieldset><fieldset><legend>How do your regular reports get made?</legend><label class="opt"><input type="radio" name="reports" value="0"> By hand, every time, usually in spreadsheets.</label><label class="opt"><input type="radio" name="reports" value="1"> Partly automated, with manual clean-up.</label><label class="opt"><input type="radio" name="reports" value="2"> They mostly build themselves.</label></fieldset><fieldset><legend>When someone leaves, how is their access removed?</legend><label class="opt"><input type="radio" name="access" value="0"> When someone remembers.</label><label class="opt"><input type="radio" name="access" value="1"> There's a habit, but nothing written down.</label><label class="opt"><input type="radio" name="access" value="2"> There's a checklist, and email uses two-step sign-in.</label></fieldset>
+      <button class="btn" type="submit" style="margin-top:12px">Show my result</button>
+    </form>
+    <div class="result" id="check-result" tabindex="-1" aria-live="polite" hidden></div>
+    <p style="margin-top:28px">Want to see something we built? <a href="demo-handbook.html">Try the handbook assistant</a> or <a href="sample-readiness-review.html">read a sample report</a>.</p>
+  </div>
+</section>
 <section id="first-step" class="tinted">
   <div class="wrap">
     <div class="hero-grid" style="align-items:center">
@@ -77,27 +88,6 @@
         <div><dt>You get</dt><dd>A written 90-day plan</dd></div>
         <div><dt>Commitment</dt><dd>None beyond the review</dd></div>
       </dl>
-    </div>
-  </div>
-</section>
-<section id="see-it-work">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <h2>See the kind of thing we build</h2>
-        <p style="margin-top:16px">This is a staff assistant for an invented nonprofit. It answers from the employee handbook and shows where each answer came from.</p>
-        <p style="margin-top:12px">We build these around your own documents, so your staff stop asking the same two people the same questions.</p>
-        <p style="margin-top:20px"><a href="services.html#see-it-work">More things to try</a></p>
-      </div>
-      <div class="demo" data-handbook-demo="3">
-  <div class="demo-bar"><b>Ask the handbook</b><span>Demo, sample data</span></div>
-  <div class="demo-body">
-    <p>A staff assistant for an invented nonprofit. Choose a question a new employee might ask.</p>
-    <div class="picks"></div>
-    <div class="answer" aria-live="polite"><p class="empty">The answer appears here, with the handbook section it came from.</p></div>
-  </div>
-  <div class="demo-foot"><span>Built by Lumen. Sample data.</span><a href="demo-handbook.html">Open the full demo</a></div>
-</div>
     </div>
   </div>
 </section>

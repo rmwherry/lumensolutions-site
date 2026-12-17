@@ -155,7 +155,7 @@
         h.textContent = 'Partly there: ' + score + ' of 10';
         p.textContent = 'Some things are handled and some are running on habit. That is the most common result, and the gaps below are usually quick to close.';
       } else {
-        h.textContent = 'Running on luck: ' + score + ' of 10';
+        h.textContent = 'A good time to get help: ' + score + ' of 10';
         p.textContent = 'Things work today because people make them work. Nothing here is unusual for a lean organization, and the first fixes are not expensive.';
       }
       out.appendChild(h); out.appendChild(p);
