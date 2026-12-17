@@ -352,13 +352,13 @@
       }
       if (score >= 8) {
         h.textContent = 'In good shape: ' + score + ' of 10';
-        p.textContent = 'The basics are in place. The value for you is in the next layer: rolling AI out properly and automating the work that still eats staff time.';
+        p.textContent = 'The basics are in place. Your next gains are in rolling AI out properly and automating the work that still eats staff time.';
       } else if (score >= 4) {
         h.textContent = 'Partly there: ' + score + ' of 10';
-        p.textContent = 'Some things are handled and some are running on habit. The gaps below are usually quick to close.';
+        p.textContent = 'Some things are handled and some are running on habit. Start with the steps below.';
       } else {
         h.textContent = 'A good time to get help: ' + score + ' of 10';
-        p.textContent = 'Things work today because people make them work. Nothing here is unusual for a lean organization, and the first fixes are not expensive.';
+        p.textContent = 'Things work today because people make them work. None of this is hard to fix, and the first fixes are not expensive.';
       }
       out.appendChild(h); out.appendChild(p);
       if (todo.length) {

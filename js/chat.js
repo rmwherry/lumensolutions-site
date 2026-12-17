@@ -177,7 +177,7 @@ function appendRouteCTA() {
 }
 
 function fallbackMsg() {
-  return 'I hit a snag on my end. You can reach Richard directly at hello@lumensolutions.co — that\'s the most reliable path anyway. ' + ROUTE_SIG;
+  return 'I hit a snag on my end. You can reach us at hello@lumensolutions.co — that\'s the most reliable path anyway. ' + ROUTE_SIG;
 }
 
 // The card marker only counts at the very end of a message
