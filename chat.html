@@ -499,13 +499,14 @@ function showTyping() {
 }
 
 function appendRouteCTA() {
-  // Build mailto with last user message as context
-  const lastUser = [...history].reverse().find(m => m.role === 'user');
-  const subject  = encodeURIComponent('Working on something — via Lumen Chat');
+  // Build the email from everything the visitor wrote, in order (capped so the link stays valid)
+  let said = history.filter(m => m.role === 'user').map(m => '- ' + m.content).join('\n');
+  if (said.length > 1200) said = said.slice(0, 1200) + '...';
+  const subject  = encodeURIComponent('Inquiry from the lumensolutions.co chat');
   const body     = encodeURIComponent(
-    'Hi Richard,\n\nI was chatting with Lumen on your site. Here\'s what I described:\n\n'
-    + (lastUser ? lastUser.content : '')
-    + '\n\n'
+    'Hi Richard,\n\nI was chatting with the assistant on your site. Here is what I told it:\n\n'
+    + said
+    + '\n\nMy name:\nMy organization:\nBest way to reach me:\n'
   );
   const mailto = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
 
@@ -514,9 +515,10 @@ function appendRouteCTA() {
   card.innerHTML = `
     <span class="route-cta-label">Ready to go deeper</span>
     <p class="route-cta-title">Connect with Richard directly.</p>
-    <p class="route-cta-sub">Lumen can only take you so far. A 30-minute conversation with Richard is where the real triage happens.</p>
+    <p class="route-cta-sub">The assistant can only take you so far. The email opens with what you wrote here, so you don't have to repeat it.</p>
     <div class="route-cta-btns">
-      <a class="cta-btn-primary" href="${mailto}">Email Richard &rarr;</a>
+      <a class="cta-btn-primary" href="${mailto}">Email Richard</a>
+      <a class="cta-btn-secondary" href="contact.html" style="text-decoration:none">Use the contact form</a>
       <button class="cta-btn-secondary" onclick="dismissCTA(this)">Keep exploring</button>
     </div>
   `;
