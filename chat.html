@@ -318,6 +318,9 @@ html, body { height: 100dvh; overflow: hidden; }
 #chat-input { font-size: 1rem; }
 #send-btn { font: inherit; font-weight: 600; font-size: 0.95rem; color: var(--on-blue); background: var(--blue); border: 0; border-radius: 8px; padding: 0 18px; width: auto; cursor: pointer; }
 .chat-disclaimer { font-size: 0.85rem; letter-spacing: 0; text-transform: none; }
+/* Inside the dock panel the chat shows without the site header. */
+.embed .site-header, .embed .skip, .embed .chat-header { display: none; }
+.embed .chat-outer { top: 0; padding: 0 14px; }
 </style>
 </head>
 <body>
@@ -342,7 +345,7 @@ html, body { height: 100dvh; overflow: hidden; }
   <div class="chat-thread" id="chat-thread"></div>
   <div class="chat-composer">
     <div class="composer-row">
-      <textarea id="chat-input" placeholder="What are you working on?" rows="1" aria-label="Your message"></textarea>
+      <textarea id="chat-input" placeholder="What's going on?" rows="1" aria-label="Your message"></textarea>
       <button id="send-btn">Send</button>
     </div>
     <p class="chat-disclaimer">Powered by Claude. Conversations are not stored.</p>
@@ -357,7 +360,7 @@ html, body { height: 100dvh; overflow: hidden; }
 const API       = '/.netlify/functions/chat';
 const ROUTE_SIG = '[ROUTE_CTA]';
 const EMAIL     = 'hello@lumensolutions.co';
-const OPENER    = "I’m Lumen — Richard’s AI. I know the work he does, the problems he solves, and how he approaches clients. What are you working on?";
+const OPENER    = "Hi, I’m Lumen, Richard’s AI assistant. You don’t need to know what to ask. Tell me what’s going on with your technology, and I’ll help you find a first step.";
 
 // Conversation history sent to API
 let history  = [];
@@ -517,8 +520,8 @@ function appendRouteCTA() {
     <p class="route-cta-title">Connect with Richard directly.</p>
     <p class="route-cta-sub">The assistant can only take you so far. The email opens with what you wrote here, so you don't have to repeat it.</p>
     <div class="route-cta-btns">
-      <a class="cta-btn-primary" href="${mailto}">Email Richard</a>
-      <a class="cta-btn-secondary" href="contact.html" style="text-decoration:none">Use the contact form</a>
+      <a class="cta-btn-primary" href="${mailto}" target="_top">Email Richard</a>
+      <a class="cta-btn-secondary" href="contact.html" target="_top" style="text-decoration:none">Use the contact form</a>
       <button class="cta-btn-secondary" onclick="dismissCTA(this)">Keep exploring</button>
     </div>
   `;

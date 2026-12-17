@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact: Lumen Solutions LLC</title>
-<meta name="description" content="Send Richard Wherry a message about IT leadership, AI rollout or a Readiness Review.">
+<meta name="description" content="Tell Richard Wherry what's going on with your technology. He replies within one business day.">
 <link rel="canonical" href="https://lumensolutions.co/contact.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lumen Solutions LLC">
 <meta property="og:title" content="Contact: Lumen Solutions LLC">
-<meta property="og:description" content="Send Richard Wherry a message about IT leadership, AI rollout or a Readiness Review.">
+<meta property="og:description" content="Tell Richard Wherry what's going on with your technology. He replies within one business day.">
 <meta property="og:url" content="https://lumensolutions.co/contact.html">
 <meta property="og:image" content="https://lumensolutions.co/images/richard-wherry.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -35,8 +35,8 @@
 <main id="main">
 <section class="page-hero">
   <div class="wrap">
-    <h1>Contact Richard</h1>
-    <p class="lead">Describe what you're dealing with in a few sentences. Richard reads every message himself.</p>
+    <h1>Tell me what's going on</h1>
+    <p class="lead">A few sentences is plenty. You don't need to know what to ask for. I read every message myself and reply within one business day.</p>
   </div>
 </section>
 <section style="padding-top:0;border-top:0">
@@ -48,14 +48,14 @@
         <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
         <div class="field"><label for="org">Organization</label><input id="org" name="organization" type="text" autocomplete="organization"></div>
         <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-        <div class="field"><label for="msg">What do you need help with?</label><textarea id="msg" name="message" required></textarea></div>
+        <div class="field"><label for="msg">What's going on?</label><textarea id="msg" name="message" required></textarea></div>
         <button class="btn" type="submit">Send message</button>
       </form>
       <div class="aside">
         <h3>Prefer email?</h3>
-        <p><a href="mailto:hello@lumensolutions.co">Email Richard directly</a></p>
-        <h3>Not sure what to ask?</h3>
-        <p><a href="chat.html">The chatbot</a> can help you put the problem into words first. <a href="readiness-check.html">The readiness check</a> takes two minutes.</p>
+        <p><a href="mailto:hello@lumensolutions.co">Email me directly</a></p>
+        <h3>Not sure what to say?</h3>
+        <p><a href="chat.html" data-dock="chat">The chatbot</a> can help you put the problem into words first. <a href="readiness-check.html">The readiness check</a> takes two minutes.</p>
         <h3>Where</h3>
         <p>Based in Southwest Ohio. Working with organizations in Dayton, Cincinnati and remotely.</p>
       </div>
@@ -75,5 +75,16 @@
     </ul>
   </div>
 </footer>
+<div class="dock" id="dock">
+  <div class="dock-panel" id="dock-panel" role="dialog" aria-labelledby="dock-title" hidden>
+    <div class="dock-head"><h2 id="dock-title">Ask a question</h2><button type="button" class="dock-close" id="dock-close">Close</button></div>
+    <div class="dock-view" data-view="chat" data-title="Ask a question" hidden><iframe title="Chat with Lumen, Richard's AI assistant" data-src="chat.html?embed=1"></iframe></div>
+    
+  </div>
+  <div class="dock-bar">
+    <button type="button" class="dock-btn" data-dock="chat" aria-expanded="false" aria-controls="dock-panel">Ask a question</button>
+    
+  </div>
+</div>
 </body>
 </html>

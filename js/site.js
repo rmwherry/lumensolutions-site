@@ -9,6 +9,7 @@
     var b = document.getElementById('theme-toggle');
     if (b) b.textContent = root.getAttribute('data-theme') === 'dark' ? 'Light mode' : 'Dark mode';
   }
+  if (/[?&]embed=1/.test(location.search)) root.classList.add('embed');
   try {
     var saved = localStorage.getItem('lumen-theme');
     if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
@@ -21,6 +22,8 @@
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('lumen-theme', next); } catch (e) {}
       label();
+      var f = document.querySelector('.dock iframe');
+      try { if (f && f.contentDocument) f.contentDocument.documentElement.setAttribute('data-theme', next); } catch (e) {}
     });
 
     // ── Small-screen menu ──
@@ -31,10 +34,46 @@
       m.textContent = open ? 'Close' : 'Menu';
     });
 
+    initDock();
     document.querySelectorAll('[data-handbook-demo]').forEach(initHandbook);
     var check = document.getElementById('readiness-check');
     if (check) initCheck(check);
   });
+
+  // ── Dock: chat and message panel, on every page ──
+  // Any element with data-dock="chat" or "message" opens the panel. Without the dock
+  // (or without JavaScript) those links simply go to the chat or contact page.
+  function initDock() {
+    var dock = document.getElementById('dock');
+    if (!dock) return;
+    var panel = document.getElementById('dock-panel'), title = document.getElementById('dock-title');
+    var buttons = dock.querySelectorAll('.dock-btn'), current = null, opener = null;
+    function close() {
+      panel.hidden = true; current = null;
+      buttons.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+      if (opener && opener.focus) opener.focus();
+    }
+    function open(view, from) {
+      var v = panel.querySelector('[data-view="' + view + '"]');
+      if (!v) return false;
+      if (current === view) { close(); return true; }
+      panel.querySelectorAll('.dock-view').forEach(function (x) { x.hidden = x !== v; });
+      title.textContent = v.getAttribute('data-title');
+      var frame = v.querySelector('iframe');
+      if (frame && !frame.getAttribute('src')) frame.setAttribute('src', frame.getAttribute('data-src'));
+      panel.hidden = false; current = view; opener = from;
+      buttons.forEach(function (b) { b.setAttribute('aria-expanded', b.getAttribute('data-dock') === view ? 'true' : 'false'); });
+      var first = v.querySelector('input:not([type="hidden"]):not([tabindex="-1"]), textarea');
+      (first || frame || panel).focus();
+      return true;
+    }
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-dock]') : null;
+      if (t && open(t.getAttribute('data-dock'), t)) e.preventDefault();
+    });
+    document.getElementById('dock-close').addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && current) close(); });
+  }
 
   // ── Demo: Ask the handbook ──
   // Sample organization and handbook are invented. Answers were generated ahead of

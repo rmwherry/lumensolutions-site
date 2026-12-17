@@ -65,8 +65,8 @@
 <section class="closing">
   <div class="wrap">
     <h2>Talk to Richard</h2>
-    <p class="lead" style="margin-top:12px">Tell him what you're dealing with. You'll get a straight answer on whether Lumen is the right fit.</p>
-    <div class="actions"><a class="btn" href="contact.html">Send a message</a><a class="btn quiet" href="chat.html">Try the chatbot first</a></div>
+    <p class="lead" style="margin-top:12px">Tell him what you're dealing with. You'll get a straight answer on whether he can help, within one business day.</p>
+    <div class="actions"><a class="btn" href="contact.html" data-dock="message">Send a message</a><a class="btn quiet" href="chat.html" data-dock="chat">Ask a question first</a></div>
   </div>
 </section>
 </main>
@@ -82,5 +82,24 @@
     </ul>
   </div>
 </footer>
+<div class="dock" id="dock">
+  <div class="dock-panel" id="dock-panel" role="dialog" aria-labelledby="dock-title" hidden>
+    <div class="dock-head"><h2 id="dock-title">Ask a question</h2><button type="button" class="dock-close" id="dock-close">Close</button></div>
+    <div class="dock-view" data-view="chat" data-title="Ask a question" hidden><iframe title="Chat with Lumen, Richard's AI assistant" data-src="chat.html?embed=1"></iframe></div>
+    <div class="dock-view" data-view="message" data-title="Message Richard" hidden><form name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company-site">
+        <input type="hidden" name="form-name" value="contact">
+        <p class="hp"><label>Leave this empty <input type="text" name="company-site" tabindex="-1" autocomplete="off"></label></p>
+        <p class="dock-note">A few sentences is plenty. You don't need to know what to ask for. I reply within one business day.</p>
+        <div class="field"><label for="dock-name">Your name</label><input id="dock-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="dock-email">Email</label><input id="dock-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="dock-msg">What's going on?</label><textarea id="dock-msg" name="message" required></textarea></div>
+        <button class="btn" type="submit">Send message</button>
+      </form></div>
+  </div>
+  <div class="dock-bar">
+    <button type="button" class="dock-btn" data-dock="chat" aria-expanded="false" aria-controls="dock-panel">Ask a question</button>
+    <button type="button" class="dock-btn primary" data-dock="message" aria-expanded="false" aria-controls="dock-panel">Message Richard</button>
+  </div>
+</div>
 </body>
 </html>
