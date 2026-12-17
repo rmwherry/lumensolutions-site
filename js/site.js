@@ -9,7 +9,12 @@
     var b = document.getElementById('theme-toggle');
     if (b) b.textContent = root.getAttribute('data-theme') === 'dark' ? 'Light mode' : 'Dark mode';
   }
-  if (/[?&]embed=1/.test(location.search)) root.classList.add('embed');
+  if (/[?&]embed=1/.test(location.search)) {
+    root.classList.add('embed');
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && window.parent !== window) window.parent.postMessage('lumen-dock-close', location.origin);
+    });
+  }
   try {
     var saved = localStorage.getItem('lumen-theme');
     if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
@@ -73,6 +78,10 @@
     });
     document.getElementById('dock-close').addEventListener('click', close);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && current) close(); });
+    // Escape pressed inside the chat frame arrives here as a message.
+    window.addEventListener('message', function (e) {
+      if (e.origin === location.origin && e.data === 'lumen-dock-close' && current) close();
+    });
   }
 
   // ── Demo: Ask the handbook ──
@@ -125,7 +134,7 @@
   // ── Demo: two-minute readiness check ──
   var NOTES = {
     owner:   'Name one person who is accountable for IT and AI decisions. Without an owner, vendors set the direction.',
-    vendors: 'List every technology vendor with its cost, renewal date and internal owner. Most organizations find at least one they no longer need.',
+    vendors: 'List every technology vendor with its cost, renewal date and internal owner. You may find one you no longer need.',
     ai:      'Staff are likely already using AI on their own. Pick one approved tool and write a one-page policy before client or donor data ends up somewhere it shouldn’t.',
     reports: 'Pick the one report that costs the most staff time each month and automate that first.',
     access:  'Turn on two-step sign-in for email, and write down who removes access when someone leaves.'
@@ -153,7 +162,7 @@
         p.textContent = 'The basics are in place. The value for you is in the next layer: rolling AI out properly and automating the work that still eats staff time.';
       } else if (score >= 4) {
         h.textContent = 'Partly there: ' + score + ' of 10';
-        p.textContent = 'Some things are handled and some are running on habit. That is the most common result, and the gaps below are usually quick to close.';
+        p.textContent = 'Some things are handled and some are running on habit. The gaps below are usually quick to close.';
       } else {
         h.textContent = 'A good time to get help: ' + score + ' of 10';
         p.textContent = 'Things work today because people make them work. Nothing here is unusual for a lean organization, and the first fixes are not expensive.';
