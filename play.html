@@ -1,128 +1,46 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Space Invaders — Lumen Edition. A neon Electric Classicism arcade game built by Richard and Lumen.">
-<title>Space Invaders &mdash; Lumen Solutions LLC</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space Invaders: Lumen Solutions LLC</title>
+<meta name="description" content="A small arcade game built by Lumen Solutions.">
 <link rel="canonical" href="https://lumensolutions.co/play.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lumen Solutions LLC">
-<meta property="og:title" content="Space Invaders — Lumen Edition — Lumen Solutions LLC">
-<meta property="og:description" content="Space Invaders — Lumen Edition. A neon Electric Classicism arcade game built by Richard and Lumen.">
+<meta property="og:title" content="Space Invaders: Lumen Solutions LLC">
+<meta property="og:description" content="A small arcade game built by Lumen Solutions.">
 <meta property="og:url" content="https://lumensolutions.co/play.html">
 <meta property="og:image" content="https://lumensolutions.co/images/richard-wherry.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.59.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="css/lumen.css">
+<script src="js/site.js"></script>
 <style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --bg: #04070e; --nav-bg: rgba(4,7,14,0.85);
-  --text-primary: #e8eeff; --text-sub: rgba(175,205,255,0.82);
-  --text-tag: rgba(120,145,195,0.7); --rule: rgba(58,91,206,0.18);
-  --toggle-bg: rgba(255,255,255,0.06); --toggle-border: rgba(255,255,255,0.12);
-  --btn-border: rgba(45,80,200,0.5); --btn-fill: #2D50C8;
-  --neon-hero: 0 0 6px #fff, 0 0 18px rgba(175,205,255,0.9), 0 0 40px rgba(80,125,245,0.75), 0 0 80px rgba(45,80,200,0.55);
-  --neon-sub: 0 0 4px rgba(200,220,255,0.6), 0 0 18px rgba(80,125,245,0.55), 0 0 40px rgba(45,80,200,0.35);
-  --neon-tag: 0 0 8px rgba(45,80,200,0.25);
-}
-[data-theme="light"] {
-  --bg: #f0f4ff; --nav-bg: rgba(240,244,255,0.92);
-  --text-primary: #12266e; --text-sub: #3a4a7a;
-  --text-tag: #6e78a0; --rule: #dde0ea;
-  --toggle-bg: rgba(0,0,0,0.04); --toggle-border: rgba(0,0,0,0.10);
-  --btn-border: #12266e; --btn-fill: #12266e;
-  --neon-hero: none; --neon-sub: none; --neon-tag: none;
-}
-html, body { background: var(--bg); font-family: 'Outfit', sans-serif; color: var(--text-primary); transition: background 0.4s, color 0.3s; height: 100dvh; overflow: hidden; }
-nav { position: fixed; top: 0; left: 0; right: 0; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: var(--nav-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--rule); z-index: 1000; transition: background 0.4s, border-color 0.4s; }
-.nav-mark { text-decoration: none; display: flex; flex-direction: column; align-items: flex-start; line-height: 1; gap: 2px; }
-.nav-mark-lumen { font-size: 17px; font-weight: 700; letter-spacing: 0.16em; color: var(--text-primary); text-shadow: var(--neon-hero); transition: color 0.3s, text-shadow 0.3s; }
-[data-theme="light"] .nav-mark-lumen { text-shadow: none; }
-.nav-mark-solutions { font-size: 8.5px; font-weight: 400; letter-spacing: 0.28em; text-transform: uppercase; color: var(--text-sub); transition: color 0.3s; }
-.nav-actions { display: flex; align-items: center; gap: 10px; }
-.nav-toggle { display: flex; align-items: center; gap: 7px; background: var(--toggle-bg); border: 1px solid var(--toggle-border); border-radius: 100px; padding: 5px 12px; cursor: pointer; color: var(--text-tag); transition: background 0.3s; }
-.nav-toggle:hover { filter: brightness(1.15); }
-.nav-toggle svg { width: 13px; height: 13px; stroke: currentColor; }
-.nav-toggle-label { font-size: 10.5px; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-tag); user-select: none; }
-.btn-chat { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(210,205,255,0.95); border: 1px solid rgba(127,119,221,0.55); background: rgba(83,74,183,0.18); border-radius: 100px; padding: 8px 18px; text-decoration: none; transition: background 0.25s, border-color 0.25s; white-space: nowrap; }
-.btn-chat:hover { background: rgba(83,74,183,0.38); border-color: rgba(127,119,221,0.85); }
-[data-theme="light"] .btn-chat { color: #534ab7; border-color: rgba(83,74,183,0.4); background: rgba(83,74,183,0.08); }
-[data-theme="light"] .btn-chat:hover { background: rgba(83,74,183,0.18); }
-.btn-contact { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-primary); border: 1px solid var(--btn-border); border-radius: 100px; padding: 8px 18px; text-decoration: none; transition: background 0.25s, color 0.25s, border-color 0.25s; white-space: nowrap; }
-.btn-contact:hover { background: var(--btn-fill); border-color: var(--btn-fill); color: #fff; }
-.nav-hamburger { display: block; background: transparent; border: 1px solid var(--rule); border-radius: 8px; padding: 7px 11px; cursor: pointer; color: var(--text-primary); font-size: 16px; line-height: 1; transition: background 0.2s, color 0.2s, border-color 0.2s; }
-.nav-hamburger:hover { background: var(--btn-fill) !important; color: #fff !important; border-color: var(--btn-fill) !important; }
-.mobile-menu { display: none; position: fixed; top: 68px; right: 16px; width: 240px; background: var(--nav-bg); backdrop-filter: blur(24px); border: 1px solid var(--rule); border-radius: 16px; padding: 8px; z-index: 999; flex-direction: column; gap: 2px; box-shadow: 0 8px 32px rgba(0,0,0,0.35); }
-.mobile-menu.open { display: flex; }
-.mm-item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; text-decoration: none; color: var(--text-primary); font-size: 12px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.15s; }
-.mm-item i { font-size: 16px; color: var(--text-tag); flex-shrink: 0; }
-.mm-item:hover { background: rgba(45,80,200,0.08); }
-.mm-item--chat { color: rgba(210,205,255,0.9); }
-.mm-item--chat i { color: rgba(160,150,255,0.85); }
-.mm-item--chat:hover { background: rgba(83,74,183,0.18); }
-.mm-item--play { color: #2D50C8; }
-.mm-item--play i { color: #2D50C8; }
-[data-theme="light"] .mm-item--chat { color: #534ab7; }
-[data-theme="light"] .mm-item--chat i { color: #534ab7; }
-@media (max-width: 1100px) { .nav-hamburger { display: block; } nav { padding: 0 20px; } }
-@media (max-width: 560px) { .btn-chat, .btn-contact { padding: 6px 10px; font-size: 10px; letter-spacing: 0.07em; } .nav-toggle-label { display: none; } .nav-actions { gap: 6px; } }
-#game-canvas { position: fixed; top: 64px; left: 0; width: 100%; height: calc(100dvh - 64px); display: block; cursor: crosshair; }
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+html, body { height: 100dvh; overflow: hidden; }
+#game-canvas { position: fixed; top: 73px; left: 0; width: 100%; height: calc(100dvh - 73px); display: block; cursor: crosshair; background: #04070e; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 </style>
 </head>
 <body>
-
-<nav>
-  <a class="nav-mark" href="index.html">
-    <span class="nav-mark-lumen">LUMEN</span>
-    <span class="nav-mark-solutions">Solutions LLC</span>
-  </a>
-  <div class="nav-actions">
-    <button class="nav-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <path id="icon-moon" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        <g id="icon-sun" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></g>
-      </svg>
-      <span class="nav-toggle-label" id="toggle-label">Light</span>
-    </button>
-    <a class="btn-chat" href="chat.html">Chat with Lumen</a>
-    <a class="btn-contact" href="contact.html">Contact Us</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="mark" href="index.html" aria-label="Lumen Solutions LLC, home"><b>LUMEN</b><span>SOLUTIONS LLC</span></a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="services.html">Services</a></li><li><a href="nonprofits.html">For nonprofits</a></li><li><a href="about-richard.html">About</a></li><li><a href="contact.html">Contact</a></li>
+      <li><a class="btn compact" href="chat.html">Try the chatbot</a></li>
+      <li><button class="theme-toggle" id="theme-toggle" type="button">Dark mode</button></li>
+    </ul>
   </div>
-  <button class="nav-hamburger" onclick="toggleMobile()">&#9776;</button>
-</nav>
-
-<div class="mobile-menu" id="mobile-menu" role="navigation">
-  <a href="index.html" class="mm-item"><i class="ti ti-home"></i>Home</a>
-  <a href="about-richard.html" class="mm-item"><i class="ti ti-user"></i>About Richard</a>
-  <a href="about-lumen.html" class="mm-item"><i class="ti ti-sparkles"></i>About Lumen</a>
-  <a href="chat.html" class="mm-item mm-item--chat"><i class="ti ti-message-circle"></i>Chat with Lumen</a>
-  <a href="play.html" class="mm-item mm-item--play" aria-current="page"><i class="ti ti-device-gamepad"></i>Space Invaders</a>
-  <a href="contact.html" class="mm-item mm-item--contact"><i class="ti ti-mail"></i>Contact Us</a>
-</div>
-
-<main>
-<h1 class="sr-only">Space Invaders — Lumen Edition</h1>
+</header>
+<main id="main">
+<h1 class="sr-only">Space Invaders, Lumen edition</h1>
 <canvas id="game-canvas"></canvas>
-
-</main>
-
 <script>
-// ── Nav helpers ──────────────────────────────────────────────────────────────
-function toggleTheme() {
-  const html = document.documentElement;
-  const dark = html.getAttribute('data-theme') === 'dark';
-  html.setAttribute('data-theme', dark ? 'light' : 'dark');
-  document.getElementById('toggle-label').textContent = dark ? 'Dark' : 'Light';
-  document.getElementById('icon-moon').style.display = dark ? 'none' : '';
-  document.getElementById('icon-sun').style.display  = dark ? '' : 'none';
-  T.sync();
-}
-function toggleMobile() { document.getElementById('mobile-menu').classList.toggle('open'); }
-
 // ── Audio ─────────────────────────────────────────────────────────────────────
 const SFX = (() => {
   let actx;
@@ -186,7 +104,7 @@ const T = {
   rows:['#ffffff','#aad4ff','#7fb4ff','#4a7aff','#2D50C8'],
   glow:true,
   sync() {
-    const dark = document.documentElement.getAttribute('data-theme') !== 'light';
+    const dark = true;
     this.bg     = dark ? '#04070e'                    : '#f0f4ff';
     this.text   = dark ? '#e8eeff'                    : '#12266e';
     this.sub    = dark ? 'rgba(175,205,255,0.82)'     : '#3a4a7a';
@@ -1111,5 +1029,6 @@ cv.addEventListener('click', () => {
 resize();
 gameLoop();
 </script>
+</main>
 </body>
 </html>

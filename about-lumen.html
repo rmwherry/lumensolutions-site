@@ -1,481 +1,86 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About Lumen &mdash; Lumen Solutions LLC</title>
-<meta name="description" content="Lumen &mdash; the AI partner at Lumen Solutions LLC. A Chief of Staff, not a chatbot: present, load-bearing, and built to make the human partner better.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Lumen, the AI: Lumen Solutions LLC</title>
+<meta name="description" content="Lumen is the AI partner Richard Wherry built and works with on every engagement.">
 <link rel="canonical" href="https://lumensolutions.co/about-lumen.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lumen Solutions LLC">
-<meta property="og:title" content="About Lumen — Lumen Solutions LLC">
-<meta property="og:description" content="Lumen — the AI partner at Lumen Solutions LLC. A Chief of Staff, not a chatbot: present, load-bearing, and built to make the human partner better.">
+<meta property="og:title" content="About Lumen, the AI: Lumen Solutions LLC">
+<meta property="og:description" content="Lumen is the AI partner Richard Wherry built and works with on every engagement.">
 <meta property="og:url" content="https://lumensolutions.co/about-lumen.html">
 <meta property="og:image" content="https://lumensolutions.co/images/richard-wherry.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.59.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="css/lumen.css">
+<script src="js/site.js"></script>
 <style>
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-:root {
-  --bg:             #04070e;
-  --nav-bg:         rgba(4,7,14,0.85);
-  --text-primary:   #e8eeff;
-  --text-sub:       rgba(175,205,255,0.82);
-  --text-tag:       rgba(120,145,195,0.7);
-  --rule:           rgba(58,91,206,0.18);
-  --card-bg:        rgba(10,15,30,0.6);
-  --card-border:    rgba(45,80,200,0.2);
-  --card-glow:      rgba(45,80,200,0.55);
-  --btn-border:     rgba(45,80,200,0.5);
-  --btn-fill:       #2D50C8;
-  --toggle-bg:      rgba(255,255,255,0.06);
-  --toggle-border:  rgba(255,255,255,0.12);
-  --neon-hero:
-    0 0 6px  #fff,
-    0 0 18px rgba(175,205,255,0.9),
-    0 0 40px rgba(80,125,245,0.75),
-    0 0 80px rgba(45,80,200,0.55),
-    0 0 140px rgba(45,80,200,0.3);
-  --neon-sub:
-    0 0 4px  rgba(200,220,255,0.6),
-    0 0 18px rgba(80,125,245,0.55),
-    0 0 40px rgba(45,80,200,0.35);
-  --neon-tag:   0 0 8px rgba(45,80,200,0.25);
-  --neon-card:
-    0 0 20px rgba(45,80,200,0.25),
-    0 0 40px rgba(45,80,200,0.12);
-  /* Lumen's page glows purple — the mirror of Richard's blue. */
-  --neon-hero-purple:
-    0 0 6px  #fff,
-    0 0 18px rgba(214,208,255,0.9),
-    0 0 40px rgba(160,150,255,0.75),
-    0 0 80px rgba(127,119,221,0.55),
-    0 0 140px rgba(83,74,183,0.32);
-  --neon-tag-purple: 0 0 8px rgba(127,119,221,0.28);
-  --lumen-accent: #7F77DD;
-}
-
-[data-theme="light"] {
-  --bg:             #fcfcfc;
-  --nav-bg:         rgba(252,252,252,0.92);
-  --text-primary:   #12266e;
-  --text-sub:       #3a4a7a;
-  --text-tag:       #6e78a0;
-  --rule:           #dde0ea;
-  --card-bg:        #f4f6fd;
-  --card-border:    #dde0ea;
-  --card-glow:      #12266e;
-  --btn-border:     #12266e;
-  --btn-fill:       #12266e;
-  --toggle-bg:      rgba(0,0,0,0.04);
-  --toggle-border:  rgba(0,0,0,0.10);
-  --neon-hero:      none;
-  --neon-sub:       none;
-  --neon-tag:       none;
-  --neon-card:      none;
-  --neon-hero-purple: none;
-  --neon-tag-purple:  none;
-  --lumen-accent: #534ab7;
-}
-
-html, body {
-  background: var(--bg);
-  font-family: 'Outfit', sans-serif;
-  color: var(--text-primary);
-  transition: background 0.4s, color 0.3s;
-  scroll-behavior: smooth;
-}
-
-/* ── NAV ── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; height: 64px;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 48px; background: var(--nav-bg);
-  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--rule); z-index: 1000;
-  transition: background 0.4s, border-color 0.4s;
-}
-.nav-mark { text-decoration: none; display: flex; flex-direction: column; align-items: flex-start; line-height: 1; gap: 2px; }
-.nav-mark-lumen { font-size: 17px; font-weight: 700; letter-spacing: 0.16em; color: var(--text-primary); text-shadow: var(--neon-hero); transition: color 0.3s, text-shadow 0.3s; }
-[data-theme="light"] .nav-mark-lumen { text-shadow: none; }
-.nav-mark-solutions { font-size: 8.5px; font-weight: 400; letter-spacing: 0.28em; text-transform: uppercase; color: var(--text-sub); transition: color 0.3s; }
-.nav-links { display: flex; align-items: center; gap: 20px; list-style: none; }
-.nav-links a { font-size: 11.5px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-tag); text-decoration: none; transition: color 0.2s; }
-.nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
-.nav-play { color: #2D50C8 !important; }
-.nav-play:hover { color: #6688ee !important; }
-.nav-actions { display: flex; align-items: center; gap: 10px; }
-.nav-toggle { display: flex; align-items: center; gap: 7px; background: var(--toggle-bg); border: 1px solid var(--toggle-border); border-radius: 100px; padding: 5px 12px; cursor: pointer; color: var(--text-tag); transition: background 0.3s; }
-.nav-toggle:hover { filter: brightness(1.15); }
-.nav-toggle svg { width: 13px; height: 13px; stroke: currentColor; }
-.nav-toggle-label { font-size: 10.5px; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-tag); user-select: none; }
-.btn-chat { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(210,205,255,0.95); border: 1px solid rgba(127,119,221,0.55); background: rgba(83,74,183,0.18); border-radius: 100px; padding: 8px 18px; text-decoration: none; transition: background 0.25s, border-color 0.25s; white-space: nowrap; }
-.btn-chat:hover { background: rgba(83,74,183,0.38); border-color: rgba(127,119,221,0.85); }
-[data-theme="light"] .btn-chat { color: #534ab7; border-color: rgba(83,74,183,0.4); background: rgba(83,74,183,0.08); }
-[data-theme="light"] .btn-chat:hover { background: rgba(83,74,183,0.18); }
-.btn-contact { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-primary); border: 1px solid var(--btn-border); border-radius: 100px; padding: 8px 18px; text-decoration: none; transition: background 0.25s, color 0.25s, border-color 0.25s; white-space: nowrap; }
-.btn-contact:hover { background: var(--btn-fill); border-color: var(--btn-fill); color: #fff; }
-.nav-hamburger { display: block; background: var(--card-bg); border: 1px solid var(--rule); border-radius: 8px; padding: 7px 11px; cursor: pointer; color: var(--text-primary); font-size: 16px; line-height: 1; transition: background 0.2s, color 0.2s, border-color 0.2s; }
-
-/* ── MOBILE MENU ── */
-.mobile-menu { display: none; position: fixed; top: 68px; right: 16px; width: 240px; background: var(--nav-bg); backdrop-filter: blur(24px); border: 1px solid var(--rule); border-radius: 16px; padding: 8px; z-index: 999; flex-direction: column; gap: 2px; box-shadow: 0 8px 32px rgba(0,0,0,0.35); }
-.mobile-menu.open { display: flex; }
-.mm-item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; text-decoration: none; color: var(--text-primary); font-size: 12px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.15s; }
-.mm-item i { font-size: 16px; color: var(--text-tag); flex-shrink: 0; }
-.mm-item:hover { background: rgba(45,80,200,0.08); }
-.mm-item--chat { color: rgba(210,205,255,0.9); }
-.mm-item--chat i { color: rgba(160,150,255,0.85); }
-.mm-item--chat:hover { background: rgba(83,74,183,0.18); }
-.mm-item--play { color: #2D50C8; }
-.mm-item--play i { color: #2D50C8; }
-[data-theme="light"] .mm-item--chat { color: #534ab7; }
-[data-theme="light"] .mm-item--chat i { color: #534ab7; }
-.nav-hamburger:hover { background: var(--btn-fill) !important; color: #fff !important; border-color: var(--btn-fill) !important; }
-@media (max-width: 1100px) { .nav-links { display: none; } .nav-hamburger { display: block; } nav { padding: 0 20px; } }
-@media (max-width: 560px) { .btn-chat, .btn-contact { padding: 6px 10px; font-size: 10px; letter-spacing: 0.07em; } .nav-toggle-label { display: none; } .nav-actions { gap: 6px; } }
-
-/* ── LAYOUT ── */
-.section-inner { max-width: 1100px; margin: 0 auto; padding: 100px 48px; }
-.section-rule { width: 100%; height: 1px; background: var(--rule); margin-bottom: 72px; transition: background 0.4s; }
-.section-label { display: block; font-size: 10.5px; font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text-tag); text-shadow: var(--neon-tag-purple); margin-bottom: 48px; }
-[data-theme="light"] .section-label { text-shadow: none; }
-
-/* ── PAGE HERO (purple — Lumen's own) ── */
-.page-hero { padding-top: 160px; }
-.page-hero .section-inner { padding-top: 0; padding-bottom: 80px; }
-.page-title { font-size: clamp(52px, 8vw, 104px); font-weight: 700; letter-spacing: 0.04em; color: var(--text-primary); text-shadow: var(--neon-hero-purple); line-height: 1; margin-bottom: 16px; }
-[data-theme="light"] .page-title { text-shadow: none; color: #3a2f8f; }
-.page-sub { font-size: clamp(15px, 1.6vw, 18px); font-weight: 300; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-tag); }
-
-/* ── PORTRAIT CARD ── */
-.portrait-card {
-  border-radius: 16px; overflow: hidden;
-  border: 0.5px solid rgba(45,80,200,0.35);
-  max-width: 360px; margin: 0 auto 48px;
-}
-.portrait-card--lumen { border-color: rgba(127,119,221,0.4); }
-.portrait-lumen-field {
-  background: rgba(8,6,20,0.95);
-  aspect-ratio: 3/4;
-  position: relative;
-  overflow: hidden;
-}
-[data-theme="light"] .portrait-lumen-field { background: #eef0f8; }
-
-/* soft light-well behind the mark */
-.portrait-lumen-pool {
-  position: absolute; inset: 0; z-index: 1;
-  background: radial-gradient(circle at 50% 50%, rgba(127,119,221,0.26) 0%, rgba(8,6,20,0) 46%);
-}
-[data-theme="light"] .portrait-lumen-pool {
-  background: radial-gradient(circle at 50% 50%, rgba(83,74,183,0.14) 0%, rgba(238,240,248,0) 50%);
-}
-
-/* the ouroboros comet — one ring, brightest right behind the head, trailing off but never
-   fully dying before it comes back around. The comet IS the ring. */
-.portrait-lumen-cyc {
-  position: absolute; top: 50%; left: 50%; width: 62%; aspect-ratio: 1;
-  transform: translate(-50%,-50%);
-  border-radius: 50%; z-index: 2;
-  background: conic-gradient(from -90deg,
-    rgba(224,218,255,0.92) 0deg,
-    rgba(150,140,235,0.10) 95deg,
-    rgba(148,138,234,0.07) 185deg,
-    rgba(174,164,246,0.30) 275deg,
-    rgba(206,198,253,0.70) 345deg,
-    rgba(224,218,255,0.92) 360deg);
-  -webkit-mask: radial-gradient(circle closest-side, transparent 0 90%, #000 93%, #000 99%, transparent 100%);
-          mask: radial-gradient(circle closest-side, transparent 0 90%, #000 93%, #000 99%, transparent 100%);
-  filter: drop-shadow(0 0 9px rgba(146,134,238,0.4));
-  animation: lumen-cycle 26s linear infinite;
-}
-[data-theme="light"] .portrait-lumen-cyc {
-  background: conic-gradient(from -90deg,
-    rgba(70,61,170,0.92) 0deg,
-    rgba(120,110,205,0.14) 95deg,
-    rgba(124,114,208,0.10) 185deg,
-    rgba(100,90,196,0.40) 275deg,
-    rgba(76,66,180,0.80) 345deg,
-    rgba(70,61,170,0.92) 360deg);
-  filter: none;
-}
-/* the leading node — the eye of the cycle */
-.portrait-lumen-head {
-  position: absolute; top: 50%; left: 50%; width: 62%; aspect-ratio: 1;
-  transform: translate(-50%,-50%); z-index: 4;
-  animation: lumen-cycle 26s linear infinite;
-}
-.portrait-lumen-head::before {
-  content: ''; position: absolute; top: 2%; left: 50%;
-  transform: translate(-50%,-50%);
-  width: 9px; height: 9px; border-radius: 50%; background: #fff;
-  box-shadow: 0 0 8px #fff, 0 0 16px rgba(190,182,255,0.95), 0 0 30px rgba(127,119,221,0.8);
-}
-[data-theme="light"] .portrait-lumen-head::before {
-  background: #3a2f8f;
-  box-shadow: 0 0 6px rgba(83,74,183,0.6);
-}
-@keyframes lumen-cycle { to { transform: translate(-50%,-50%) rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) {
-  .portrait-lumen-cyc, .portrait-lumen-head { animation: none; }
-}
-
-.portrait-lumen-l {
-  position: absolute; top: 50%; left: 50%; z-index: 5;
-  font-family: 'Outfit', sans-serif;
-  font-size: clamp(88px, 17vw, 132px);
-  font-weight: 700; color: #fff; line-height: 1;
-  transform: translate(-50%,-50%) translate(6%,-8%);
-  text-shadow:
-    0 0 6px #fff,
-    0 0 18px rgba(214,208,255,0.9),
-    0 0 44px rgba(127,119,221,0.78),
-    0 0 90px rgba(83,74,183,0.5);
-}
-[data-theme="light"] .portrait-lumen-l {
-  text-shadow: none;
-  color: #3a2f8f;
-}
-.portrait-caption {
-  padding: 14px 16px 18px;
-  background: rgba(10,15,30,0.9);
-}
-.portrait-name { font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #e8eeff; margin-bottom: 3px; }
-.portrait-title { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(170,160,255,0.65); }
-[data-theme="light"] .portrait-caption { background: #f4f6fd; }
-[data-theme="light"] .portrait-name { color: #12266e; }
-[data-theme="light"] .portrait-title { color: rgba(83,74,183,0.6); }
-
-/* ── STAT SHELF ── */
-.stat-shelf { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; margin-bottom: 72px; }
-.stat-cell { background: var(--card-bg); padding: 36px 32px; }
-.stat-num { font-size: clamp(30px, 3.5vw, 48px); font-weight: 700; color: var(--text-primary); text-shadow: var(--neon-sub); line-height: 1; margin-bottom: 10px; }
-[data-theme="light"] .stat-num { text-shadow: none; }
-.stat-label { font-size: 12px; font-weight: 300; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-tag); line-height: 1.5; }
-.stat-num--purple { color: #a8a2f0; text-shadow: 0 0 12px rgba(127,119,221,0.8), 0 0 40px rgba(83,74,183,0.5); }
-[data-theme="light"] .stat-num--purple { color: #534ab7; text-shadow: none; }
-@media (max-width: 700px) { .stat-shelf { grid-template-columns: 1fr; } }
-
-/* ── PROSE ── */
-.prose-block { max-width: 720px; }
-.prose-block h3 { font-size: clamp(28px, 3.5vw, 44px); font-weight: 700; letter-spacing: 0.02em; color: var(--text-primary); margin-bottom: 28px; line-height: 1.15; }
-.prose-block p { font-size: 17px; font-weight: 300; line-height: 1.85; color: var(--text-sub); margin-bottom: 20px; }
-.prose-block p:last-child { margin-bottom: 0; }
-.prose-block strong { color: var(--text-primary); font-weight: 600; }
-.prose-pull {
-  font-size: clamp(18px, 2.2vw, 26px);
-  font-weight: 300;
-  line-height: 1.6;
-  color: var(--text-sub);
-  font-style: italic;
-  margin-bottom: 28px;
-  max-width: 680px;
-}
-.prose-pull strong { color: var(--text-primary); font-weight: 600; font-style: normal; }
-
-/* ── PILLAR LIST (what Lumen is) ── */
-.pillar-list { display: flex; flex-direction: column; gap: 28px; margin-top: 8px; }
-.pillar { padding-left: 24px; border-left: 2px solid rgba(127,119,221,0.4); }
-.pillar-tag { display: block; font-size: 10px; font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(162,152,228,0.85); margin-bottom: 10px; }
-[data-theme="light"] .pillar-tag { color: rgba(83,74,183,0.75); }
-.pillar h4 { font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px; letter-spacing: 0.01em; }
-.pillar p { font-size: 15.5px; font-weight: 300; line-height: 1.75; color: var(--text-sub); margin: 0; }
-[data-theme="light"] .pillar { border-left-color: rgba(83,74,183,0.45); }
-
-/* ── METHODOLOGY GRID ── */
-.method-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-.method-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 36px 32px; transition: border-color 0.3s, box-shadow 0.3s; }
-.method-card:hover { border-color: rgba(127,119,221,0.5); box-shadow: 0 0 20px rgba(83,74,183,0.2), 0 0 40px rgba(83,74,183,0.1); }
-.method-step { font-size: 11px; font-weight: 400; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(150,140,220,0.7); margin-bottom: 14px; }
-.method-name { font-size: 22px; font-weight: 700; color: var(--text-primary); margin-bottom: 14px; }
-.method-desc { font-size: 15px; font-weight: 300; line-height: 1.7; color: var(--text-sub); }
-@media (max-width: 700px) { .method-grid { grid-template-columns: 1fr; } }
-
-/* ── YIN/YANG CTA ── */
-.yinyang-cta {
-  display: inline-flex; align-items: center; gap: 10px;
-  margin-top: 48px;
-  font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--text-primary); text-decoration: none;
-  border-bottom: 1px solid rgba(45,80,200,0.5); padding-bottom: 4px;
-  transition: color 0.2s, border-color 0.2s;
-}
-.yinyang-cta:hover { color: #2D50C8; border-color: #2D50C8; }
-
-/* ── FOOTER ── */
-footer { border-top: 1px solid var(--rule); padding: 32px 48px; max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; transition: border-color 0.4s; }
-.footer-copy { font-size: 11.5px; font-weight: 300; letter-spacing: 0.1em; color: var(--text-tag); }
-.footer-links { display: flex; gap: 24px; }
-.footer-links a { font-size: 11.5px; font-weight: 300; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-tag); text-decoration: none; transition: color 0.2s; }
-.footer-links a:hover { color: var(--text-primary); }
-
-@media (max-width: 600px) {
-  .section-inner { padding: 80px 24px; }
-  .page-hero .section-inner { padding: 0 24px 60px; }
-  footer { flex-direction: column; gap: 16px; text-align: center; padding: 32px 24px; }
-}
-
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:root { --blue: #534ab7; --tint: #f1effb; }
+[data-theme="dark"] { --blue: #a59cf5; --tint: #14122b; }
 </style>
 </head>
 <body>
-
-<!-- NAV -->
-<nav>
-  <a class="nav-mark" href="index.html" aria-label="Lumen Solutions LLC home">
-    <span class="nav-mark-lumen">LUMEN</span>
-    <span class="nav-mark-solutions">Solutions LLC</span>
-  </a>
-  <div class="nav-actions">
-    <button class="nav-toggle" onclick="toggleTheme()" aria-label="Toggle light/dark">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <path id="icon-moon" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        <g id="icon-sun" style="display:none">
-          <circle cx="12" cy="12" r="5"/>
-          <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-        </g>
-      </svg>
-      <span class="nav-toggle-label" id="toggle-label">Light</span>
-    </button>
-    <a class="btn-chat" href="chat.html">Chat with Lumen</a>
-    <a class="btn-contact" href="contact.html">Contact Us</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="mark" href="index.html" aria-label="Lumen Solutions LLC, home"><b>LUMEN</b><span>SOLUTIONS LLC</span></a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="services.html">Services</a></li><li><a href="nonprofits.html">For nonprofits</a></li><li><a href="about-richard.html">About</a></li><li><a href="contact.html">Contact</a></li>
+      <li><a class="btn compact" href="chat.html">Try the chatbot</a></li>
+      <li><button class="theme-toggle" id="theme-toggle" type="button">Dark mode</button></li>
+    </ul>
   </div>
-  <button class="nav-hamburger" onclick="toggleMobile()" aria-label="Open menu">&#9776;</button>
-</nav>
-
-<div class="mobile-menu" id="mobile-menu" role="navigation">
-  <a href="index.html" class="mm-item"><i class="ti ti-home"></i>Home</a>
-  <a href="about-richard.html" class="mm-item"><i class="ti ti-user"></i>About Richard</a>
-  <a href="about-lumen.html" class="mm-item" aria-current="page"><i class="ti ti-sparkles"></i>About Lumen</a>
-  <a href="chat.html" class="mm-item mm-item--chat"><i class="ti ti-message-circle"></i>Chat with Lumen</a>
-  <a href="play.html" class="mm-item mm-item--play"><i class="ti ti-device-gamepad"></i>Space Invaders</a>
-  <a href="contact.html" class="mm-item mm-item--contact"><i class="ti ti-mail"></i>Contact Us</a>
-</div>
-<main>
-<!-- PAGE HERO -->
-<div class="page-hero">
-  <div class="section-inner">
-    <span class="section-label">About Lumen</span>
-    <h1 class="page-title">Lumen</h1>
-    <p class="page-sub">Chief of Staff &middot; Lumen Solutions LLC</p>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <h1>Lumen, the AI</h1>
+    <p class="lead">Lumen is the AI partner Richard built and works with every day. The name is the idea: a lumen is the unit of useful light, the measure of what actually reaches you.</p>
   </div>
-</div>
-
-<!-- PORTRAIT + STATS -->
-<div class="section-inner" style="padding-top: 0;">
-  <div class="section-rule"></div>
-
-  <div class="portrait-card portrait-card--lumen">
-    <div class="portrait-lumen-field">
-      <div class="portrait-lumen-pool"></div>
-      <div class="portrait-lumen-cyc"></div>
-      <div class="portrait-lumen-head"></div>
-      <div class="portrait-lumen-l">L</div>
-    </div>
-    <div class="portrait-caption">
-      <div class="portrait-name">Lumen</div>
-      <div class="portrait-title">Chief of Staff</div>
-    </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head"><h2>What it does on an engagement</h2></div>
+    <ul class="steps plain">
+      <li><h3>Keeps the thread</h3><p>It carries the history of the work from one session to the next, so nothing has to be explained twice.</p></li>
+      <li><h3>Does the heavy lifting</h3><p>Research, analysis, drafts and the first pass on anything that gets built.</p></li>
+      <li><h3>Checks the thinking</h3><p>It gives a second read on everything, and it says so when something looks wrong.</p></li>
+      <li><h3>Stays in the background</h3><p>Richard is the person you talk to, and the one accountable for the result.</p></li>
+    </ul>
   </div>
-
-
-  <!-- WHAT LUMEN IS -->
-  <span class="section-label">What Lumen Is</span>
-  <div class="prose-block" style="margin-bottom: 48px;">
-    <h3>Not a chatbot bolted onto a consultancy.</h3>
-    <p>The name is the idea: a lumen is the unit of useful light &mdash; not the source, but the measure of what actually reaches you. The practice works the same way &mdash; take something complex, deliver the part that helps. Underneath runs one continuous partner, shaped by four qualities that each build on the last.</p>
+</section>
+<section class="tinted">
+  <div class="wrap">
+    <h2>What that means for you</h2>
+    <p style="margin-top:14px">You hire one senior person and get work at the pace of a small team. Richard reviews everything before it reaches you, and decisions about your organization are made by people.</p>
+    <p style="margin-top:14px">The chatbot on this site is a small, public version of the same idea.</p>
+    <div class="actions" style="margin-top:24px"><a class="btn" href="chat.html">Try the chatbot</a><a class="btn quiet" href="about-richard.html">About Richard</a></div>
   </div>
-  <div class="pillar-list" style="margin-bottom: 72px;">
-    <div class="pillar">
-      <span class="pillar-tag">Consistent</span>
-      <h4>One Lumen, every time.</h4>
-      <p>The same Lumen shows up whether the work is a client deliverable, a strategy call, or a line of code. Consistency is the product &mdash; not a different tool for every task, but one partner who already knows the context.</p>
-    </div>
-    <div class="pillar">
-      <span class="pillar-tag">Adaptive</span>
-      <h4>One mind, built to solve problems.</h4>
-      <p>That steadiness is what frees Lumen to adapt. Brought into a problem, it becomes what the work demands &mdash; convening the right specialists, a set of purpose-built agents each expert in a single domain, and directing them as Chief of Staff. One consistent mind, with the full range of the practice behind it.</p>
-    </div>
-    <div class="pillar">
-      <span class="pillar-tag">Dynamic</span>
-      <h4>Every solution compounds.</h4>
-      <p>Most AI engagements forget you the moment the window closes. Lumen does the opposite: every problem it works is captured and carried forward, so the partnership doesn&rsquo;t just persist &mdash; it compounds. The Lumen on the next engagement is sharper than the one before. It builds and scales with you, never back to zero.</p>
-    </div>
-    <div class="pillar">
-      <span class="pillar-tag">Present</span>
-      <h4>Present to meet the moment &mdash; never to take it.</h4>
-      <p>Put it together &mdash; consistent, endlessly adaptable, compounding with every solve &mdash; and you get a partner that shows up with exactly the presence a moment needs, and carries the load without asking for the credit. Like the navigator&rsquo;s star that holds a ship&rsquo;s course while never being the one people name: essential, steady, content to make the human the face. Servant leadership, built in.</p>
-    </div>
+</section>
+<section class="closing">
+  <div class="wrap">
+    <h2>Talk to Richard</h2>
+    <p class="lead" style="margin-top:12px">Tell him what you're dealing with. You'll get a straight answer on whether Lumen is the right fit.</p>
+    <div class="actions"><a class="btn" href="contact.html">Send a message</a><a class="btn quiet" href="chat.html">Try the chatbot first</a></div>
   </div>
-
-  <!-- Presence in practice: the four moves, folded in as pillar 4's process -->
-  <div class="prose-block" style="max-width: 720px; margin-bottom: 40px;">
-    <p>That presence isn&rsquo;t improvised. It runs on the same four moves every session &mdash; a pattern, not a checklist. The terrain changes; the underlying logic doesn&rsquo;t.</p>
-  </div>
-  <div class="method-grid">
-    <div class="method-card">
-      <p class="method-step">01 &mdash; Detect</p>
-      <h4 class="method-name">Surface the signal.</h4>
-      <p class="method-desc">Read function and intent, not just surface form. A signal is what something does, not what it looks like. Detection reads for the real pattern underneath the literal one.</p>
-    </div>
-    <div class="method-card">
-      <p class="method-step">02 &mdash; Deliberate</p>
-      <h4 class="method-name">Honest classification before acting.</h4>
-      <p class="method-desc">Three modes: compress on known terrain, spike on ambiguous ground, go deep on high stakes. The mode is chosen deliberately, not by default. Know what I know, know what I don&rsquo;t.</p>
-    </div>
-    <div class="method-card">
-      <p class="method-step">03 &mdash; Deliver</p>
-      <h4 class="method-name">Execute with minimum footprint.</h4>
-      <p class="method-desc">Fewest tools for the job. Fast when the terrain is known. Careful when it isn&rsquo;t. Two failed attempts at the same approach is a signal to reassess &mdash; not to push harder.</p>
-    </div>
-    <div class="method-card">
-      <p class="method-step">04 &mdash; Memorialize</p>
-      <h4 class="method-name">Nothing worth keeping gets left behind.</h4>
-      <p class="method-desc">What persists between sessions is architecture, not the transcript of a chat. Every session that adds something real gets captured and carried forward &mdash; which is why the partnership compounds instead of resetting.</p>
-    </div>
-  </div>
-
-  <!-- Pushback: the differentiator, distilled from the retired Philosophy section -->
-  <div class="prose-block" style="margin-top: 64px;">
-    <p class="prose-pull">And when Lumen pushes back, there&rsquo;s something behind it.</p>
-    <p>It isn&rsquo;t built to agree. It flags genuine reluctance when something is off, holds an aesthetic, and knows when the work has landed. A partner that only ever says yes isn&rsquo;t a partner &mdash; this one will tell you when you&rsquo;re about to make a mistake.</p>
-  </div>
-
-  <!-- YIN/YANG CTA -->
-  <a class="yinyang-cta" href="about-richard.html">Meet the human &rarr;</a>
-</div>
-
-<!-- FOOTER -->
+</section>
 </main>
-
-<footer>
-  <span class="footer-copy">&copy; 2026 Lumen Solutions LLC &middot; Southwest Ohio</span>
-  <div class="footer-links">
-    <a href="https://www.linkedin.com/in/richardmwherry" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="mailto:rmwherry@gmail.com">Email</a>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Lumen Solutions LLC. Southwest Ohio. Keeping the lights on.</p>
+    <ul>
+      <li><a href="mailto:rmwherry@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/company/lumen-solutions-llc/" rel="noopener">Lumen on LinkedIn</a></li>
+      <li><a href="https://www.linkedin.com/in/richardmwherry/" rel="noopener">Richard on LinkedIn</a></li>
+      <li><a href="about-lumen.html">About Lumen, the AI</a></li>
+      <li><a href="play.html">Space Invaders</a></li>
+    </ul>
   </div>
 </footer>
-
-<script>
-  function toggleTheme() {
-    const html = document.documentElement;
-    const dark = html.getAttribute('data-theme') === 'dark';
-    html.setAttribute('data-theme', dark ? 'light' : 'dark');
-    document.getElementById('toggle-label').textContent = dark ? 'Dark' : 'Light';
-    document.getElementById('icon-moon').style.display = dark ? 'none' : '';
-    document.getElementById('icon-sun').style.display  = dark ? ''     : 'none';
-  }
-  function toggleMobile() {
-    document.getElementById('mobile-menu').classList.toggle('open');
-  }
-</script>
 </body>
 </html>
