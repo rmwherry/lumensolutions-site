@@ -1,731 +1,176 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lumen Solutions LLC</title>
-<meta name="description" content="Practical AI consulting for organizations that need it done right. Advise. Deliver. Embed.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen Solutions LLC: IT and AI leadership for small organizations</title>
+<meta name="description" content="One senior person accountable for your IT and your AI. Lumen Solutions serves small businesses and nonprofits in Dayton, Cincinnati and remotely.">
 <link rel="canonical" href="https://lumensolutions.co/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lumen Solutions LLC">
-<meta property="og:title" content="Lumen Solutions LLC">
-<meta property="og:description" content="Practical AI consulting for organizations that need it done right. Advise. Deliver. Embed.">
+<meta property="og:title" content="Lumen Solutions LLC: IT and AI leadership for small organizations">
+<meta property="og:description" content="One senior person accountable for your IT and your AI. Lumen Solutions serves small businesses and nonprofits in Dayton, Cincinnati and remotely.">
 <meta property="og:url" content="https://lumensolutions.co/">
 <meta property="og:image" content="https://lumensolutions.co/images/richard-wherry.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
-<style>
-
-/* ── RESET ── */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-/* ── TOKENS ── */
-:root {
-  --bg:             #04070e;
-  --nav-bg:         rgba(4,7,14,0.85);
-  --text-primary:   #e8eeff;
-  --text-sub:       rgba(175,205,255,0.82);
-  --text-tag:       rgba(120,145,195,0.7);
-  --rule:           rgba(58,91,206,0.18);
-  --card-bg:        rgba(10,15,30,0.6);
-  --card-border:    rgba(45,80,200,0.2);
-  --card-glow:      rgba(45,80,200,0.55);
-  --btn-border:     rgba(45,80,200,0.5);
-  --btn-fill:       #2D50C8;
-  --toggle-bg:      rgba(255,255,255,0.06);
-  --toggle-border:  rgba(255,255,255,0.12);
-  --neon-hero:
-    0 0 6px  #fff,
-    0 0 18px rgba(175,205,255,0.9),
-    0 0 40px rgba(80,125,245,0.75),
-    0 0 80px rgba(45,80,200,0.55),
-    0 0 140px rgba(45,80,200,0.3);
-  --neon-sub:
-    0 0 4px  rgba(200,220,255,0.6),
-    0 0 18px rgba(80,125,245,0.55),
-    0 0 40px rgba(45,80,200,0.35);
-  --neon-tag:   0 0 8px rgba(45,80,200,0.25);
-  --neon-card:
-    0 0 20px rgba(45,80,200,0.25),
-    0 0 40px rgba(45,80,200,0.12);
-}
-
-[data-theme="light"] {
-  --bg:             #fcfcfc;
-  --nav-bg:         rgba(252,252,252,0.92);
-  --text-primary:   #12266e;
-  --text-sub:       #3a4a7a;
-  --text-tag:       #6e78a0;
-  --rule:           #dde0ea;
-  --card-bg:        #f4f6fd;
-  --card-border:    #dde0ea;
-  --card-glow:      #12266e;
-  --btn-border:     #12266e;
-  --btn-fill:       #12266e;
-  --toggle-bg:      rgba(0,0,0,0.04);
-  --toggle-border:  rgba(0,0,0,0.10);
-  --neon-hero:      none;
-  --neon-sub:       none;
-  --neon-tag:       none;
-  --neon-card:      none;
-}
-
-/* ── BASE ── */
-html, body {
-  background: var(--bg);
-  font-family: 'Outfit', sans-serif;
-  color: var(--text-primary);
-  transition: background 0.4s, color 0.3s;
-  scroll-behavior: smooth;
-}
-
-/* ── NAV ── */
-nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  height: 64px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 48px;
-  background: var(--nav-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--rule);
-  z-index: 1000;
-  transition: background 0.4s, border-color 0.4s;
-}
-
-.nav-mark {
-  text-decoration: none;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  line-height: 1;
-  gap: 2px;
-}
-.nav-mark-lumen {
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: var(--text-primary);
-  text-shadow: var(--neon-hero);
-  transition: color 0.3s, text-shadow 0.3s;
-}
-[data-theme="light"] .nav-mark-lumen { text-shadow: none; }
-.nav-mark-solutions {
-  font-size: 8.5px;
-  font-weight: 400;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--text-sub);
-  transition: color 0.3s;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  list-style: none;
-}
-.nav-links a {
-  font-size: 11.5px;
-  font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-tag);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-.nav-links a:hover,
-.nav-links a.active { color: var(--text-primary); }
-.nav-play { color: #2D50C8 !important; }
-.nav-play:hover { color: #6688ee !important; }
-
-.nav-actions { display: flex; align-items: center; gap: 10px; }
-.nav-toggle { display: flex; align-items: center; gap: 7px; background: var(--toggle-bg); border: 1px solid var(--toggle-border); border-radius: 100px; padding: 5px 12px; cursor: pointer; color: var(--text-tag); transition: background 0.3s; }
-.nav-toggle:hover { filter: brightness(1.15); }
-.nav-toggle svg { width: 13px; height: 13px; stroke: currentColor; }
-.nav-toggle-label { font-size: 10.5px; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-tag); user-select: none; }
-.btn-chat { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(210,205,255,0.95); border: 1px solid rgba(127,119,221,0.55); background: rgba(83,74,183,0.18); border-radius: 100px; padding: 8px 18px; text-decoration: none; transition: background 0.25s, border-color 0.25s; white-space: nowrap; }
-.btn-chat:hover { background: rgba(83,74,183,0.38); border-color: rgba(127,119,221,0.85); }
-[data-theme="light"] .btn-chat { color: #534ab7; border-color: rgba(83,74,183,0.4); background: rgba(83,74,183,0.08); }
-[data-theme="light"] .btn-chat:hover { background: rgba(83,74,183,0.18); }
-.btn-contact { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-primary); border: 1px solid var(--btn-border); border-radius: 100px; padding: 8px 18px; text-decoration: none; transition: background 0.25s, color 0.25s, border-color 0.25s; white-space: nowrap; }
-.btn-contact:hover { background: var(--btn-fill); border-color: var(--btn-fill); color: #fff; }
-/* Mobile */
-.nav-hamburger { display: block; background: var(--card-bg); border: 1px solid var(--rule); border-radius: 8px; padding: 7px 11px; cursor: pointer; color: var(--text-primary); font-size: 16px; line-height: 1; transition: background 0.2s, color 0.2s, border-color 0.2s; }
-/* ── MOBILE MENU ── */
-.mobile-menu { display: none; position: fixed; top: 68px; right: 16px; width: 240px; background: var(--nav-bg); backdrop-filter: blur(24px); border: 1px solid var(--rule); border-radius: 16px; padding: 8px; z-index: 999; flex-direction: column; gap: 2px; box-shadow: 0 8px 32px rgba(0,0,0,0.35); }
-.mobile-menu.open { display: flex; }
-.mm-item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; text-decoration: none; color: var(--text-primary); font-size: 12px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.15s; }
-.mm-item i { font-size: 16px; color: var(--text-tag); flex-shrink: 0; }
-.mm-item:hover { background: rgba(45,80,200,0.08); }
-.mm-item--chat { color: rgba(210,205,255,0.9); }
-.mm-item--chat i { color: rgba(160,150,255,0.85); }
-.mm-item--chat:hover { background: rgba(83,74,183,0.18); }
-.mm-item--play { color: #2D50C8; }
-.mm-item--play i { color: #2D50C8; }
-[data-theme="light"] .mm-item--chat { color: #534ab7; }
-[data-theme="light"] .mm-item--chat i { color: #534ab7; }
-.nav-hamburger:hover { background: var(--btn-fill) !important; color: #fff !important; border-color: var(--btn-fill) !important; }
-@media (max-width: 1100px) { .nav-links { display: none; } .nav-hamburger { display: block; } nav { padding: 0 20px; } }
-@media (max-width: 560px) { .btn-chat, .btn-contact { padding: 6px 10px; font-size: 10px; letter-spacing: 0.07em; } .nav-toggle-label { display: none; } .nav-actions { gap: 6px; } }
-/* Scroll hint */
-.scroll-hint { position: absolute; bottom: 36px; left: 50%; animation: scrollFade 0.8s ease-out 1.8s both; }
-.scroll-hint svg { display: block; width: 24px; height: 24px; stroke: var(--text-tag); stroke-width: 1.5; fill: none; animation: scrollBounce 2s ease-in-out 1.8s infinite; }
-@keyframes scrollFade { from { opacity: 0; transform: translateX(-50%); } to { opacity: 0.45; transform: translateX(-50%); } }
-@keyframes scrollBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
-
-
-/* ── SECTIONS ── */
-.section-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 100px 48px;
-}
-
-.section-rule {
-  width: 100%;
-  height: 1px;
-  background: var(--rule);
-  margin-bottom: 72px;
-  transition: background 0.4s;
-}
-
-.section-label {
-  display: block;
-  font-size: 10.5px;
-  font-weight: 400;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--text-tag);
-  text-shadow: var(--neon-tag);
-  margin-bottom: 48px;
-  transition: color 0.3s;
-}
-[data-theme="light"] .section-label { text-shadow: none; }
-
-/* ── HERO ── */
-.hero {
-  position: relative;
-  min-height: 70vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 80px 48px 80px;
-}
-
-.mark {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  margin-bottom: 52px;
-}
-.mark-lumen {
-  font-size: clamp(64px, 9vw, 120px);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--text-primary);
-  text-shadow: var(--neon-hero);
-  line-height: 1;
-  transition: color 0.4s, text-shadow 0.4s;
-}
-.mark-solutions {
-  font-size: clamp(20px, 2.8vw, 40px);
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  color: var(--text-sub);
-  text-shadow: var(--neon-sub);
-  line-height: 1;
-  margin-top: 10px;
-  transition: color 0.4s, text-shadow 0.4s;
-}
-[data-theme="light"] .mark-lumen,
-[data-theme="light"] .mark-solutions { text-shadow: none; }
-
-.hero-rule {
-  width: clamp(240px, 42vw, 540px);
-  height: 1px;
-  background: var(--rule);
-  margin-bottom: 40px;
-  transition: background 0.4s;
-}
-.tagline {
-  font-size: clamp(13px, 1.5vw, 18px);
-  font-weight: 300;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--text-tag);
-  text-shadow: var(--neon-tag);
-  text-align: center;
-  transition: color 0.4s, text-shadow 0.4s;
-}
-[data-theme="light"] .tagline { text-shadow: none; }
-
-/* ── VALUE PROP ── */
-.value-prop {
-  text-align: center;
-}
-.value-quote {
-  font-size: clamp(19px, 2.3vw, 30px);
-  font-weight: 300;
-  line-height: 1.6;
-  color: var(--text-sub);
-  max-width: 800px;
-  margin: 0 auto;
-  font-style: normal;
-}
-.value-quote strong {
-  color: var(--text-primary);
-  font-weight: 600;
-}
-
-/* ── SERVICES ── */
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-.service-card {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: 14px;
-  padding: 40px 32px;
-  transition: border-color 0.3s, box-shadow 0.3s;
-  cursor: default;
-}
-.service-card:hover {
-  border-color: var(--card-glow);
-  box-shadow: var(--neon-card);
-}
-.service-name {
-  font-size: clamp(32px, 3.5vw, 48px);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--text-primary);
-  line-height: 1;
-  margin-bottom: 20px;
-}
-.service-stripe {
-  width: 28px;
-  height: 1px;
-  background: var(--card-glow);
-  margin-bottom: 20px;
-  transition: background 0.3s;
-}
-.service-desc {
-  font-size: 15px;
-  font-weight: 300;
-  line-height: 1.7;
-  color: var(--text-sub);
-}
-@media (max-width: 700px) {
-  .services-grid { grid-template-columns: 1fr; }
-}
-
-/* ── WORK / PROOF ── */
-.work-card {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: 14px;
-  padding: 48px 40px;
-  margin-bottom: 16px;
-  transition: border-color 0.3s, box-shadow 0.3s;
-}
-.work-card:hover {
-  border-color: var(--card-glow);
-  box-shadow: var(--neon-card);
-}
-.work-card-header {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 40px;
-  align-items: flex-start;
-  margin-bottom: 32px;
-}
-.work-org {
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--text-tag);
-  margin-bottom: 12px;
-}
-.work-title {
-  font-size: 26px;
-  font-weight: 600;
-  color: var(--text-primary);
-  line-height: 1.2;
-}
-.work-stat {
-  text-align: right;
-  min-width: 180px;
-  flex-shrink: 0;
-}
-.work-stat-num {
-  display: block;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--text-primary);
-  text-shadow: var(--neon-sub);
-  margin-bottom: 6px;
-  line-height: 1.2;
-}
-[data-theme="light"] .work-stat-num { text-shadow: none; }
-.work-stat-label {
-  font-size: 11px;
-  font-weight: 300;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-tag);
-  line-height: 1.5;
-}
-.work-body {
-  font-size: 16px;
-  font-weight: 300;
-  line-height: 1.8;
-  color: var(--text-sub);
-  margin-bottom: 28px;
-  max-width: 740px;
-}
-.work-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.work-tag {
-  font-size: 10.5px;
-  font-weight: 400;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-tag);
-  border: 1px solid var(--card-border);
-  border-radius: 100px;
-  padding: 4px 14px;
-}
-.work-card.pipeline { border-style: dashed; opacity: 0.8; }
-.work-card.pipeline:hover { opacity: 1; }
-
-/* ── THE TWO OF US (handoff to the About pages) ── */
-.partners-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.partner-card {
-  border-radius: 14px;
-  padding: 40px 36px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  text-decoration: none;
-  transition: border-color 0.3s, box-shadow 0.3s;
-}
-.partner-card--blue { background: var(--card-bg); border: 1px solid var(--card-border); }
-.partner-card--blue:hover { border-color: var(--card-glow); box-shadow: var(--neon-card); }
-.partner-card--purple { background: rgba(83,74,183,0.1); border: 1px solid rgba(127,119,221,0.35); }
-.partner-card--purple:hover { border-color: rgba(127,119,221,0.65); box-shadow: 0 0 20px rgba(83,74,183,0.2), 0 0 40px rgba(83,74,183,0.1); }
-.partner-role { font-size: 10px; font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text-tag); }
-.partner-role--purple { color: rgba(150,140,220,0.75); }
-.partner-name { font-size: clamp(24px, 3vw, 34px); font-weight: 700; color: var(--text-primary); line-height: 1; }
-.partner-name--purple { color: rgba(214,208,255,0.96); }
-[data-theme="light"] .partner-name--purple { color: #534ab7; }
-.partner-body { font-size: 15px; font-weight: 300; line-height: 1.7; color: var(--text-sub); }
-.partner-cta { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-primary); margin-top: 2px; }
-.partner-cta--purple { color: rgba(214,208,255,0.96); }
-[data-theme="light"] .partner-cta--purple { color: #534ab7; }
-
-@media (max-width: 700px) {
-  .work-card-header { grid-template-columns: 1fr; }
-  .work-stat { text-align: left; min-width: auto; }
-  .partners-grid { grid-template-columns: 1fr; }
-}
-
-/* ── CTA ── */
-.cta-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 100px 48px 80px;
-  border-top: 1px solid var(--rule);
-  text-align: center;
-  transition: border-color 0.4s;
-}
-.cta-heading {
-  font-size: clamp(52px, 8vw, 108px);
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: var(--text-primary);
-  text-shadow: var(--neon-hero);
-  line-height: 1;
-  margin-bottom: 32px;
-  transition: text-shadow 0.4s;
-}
-[data-theme="light"] .cta-heading { text-shadow: none; }
-.cta-sub {
-  font-size: 14px;
-  font-weight: 300;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-tag);
-  margin-bottom: 40px;
-}
-.cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
-.btn-cta-primary { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; background: var(--btn-fill); color: #fff; border: 1px solid var(--btn-fill); border-radius: 100px; padding: 15px 36px; text-decoration: none; transition: opacity 0.2s; white-space: nowrap; }
-.btn-cta-primary:hover { opacity: 0.85; }
-.btn-cta-secondary { font-size: 12px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-primary); border: 1px solid var(--btn-border); border-radius: 100px; padding: 15px 36px; text-decoration: none; transition: background 0.25s, color 0.25s, border-color 0.25s; white-space: nowrap; }
-.btn-cta-secondary:hover { background: var(--btn-fill); border-color: var(--btn-fill); color: #fff; }
-
-/* ── FOOTER ── */
-footer {
-  border-top: 1px solid var(--rule);
-  padding: 32px 48px;
-  max-width: 1100px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  transition: border-color 0.4s;
-}
-.footer-copy {
-  font-size: 11.5px;
-  font-weight: 300;
-  letter-spacing: 0.1em;
-  color: var(--text-tag);
-}
-.footer-links {
-  display: flex;
-  gap: 24px;
-}
-.footer-links a {
-  font-size: 11.5px;
-  font-weight: 300;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-tag);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-.footer-links a:hover { color: var(--text-primary); }
-
-@media (max-width: 600px) {
-  .section-inner { padding: 80px 24px; }
-  .cta-inner { padding: 80px 24px; }
-  footer { flex-direction: column; gap: 16px; text-align: center; padding: 32px 24px; }
-  .hero { padding: 80px 24px; }
-}
-
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-</style>
+<link rel="stylesheet" href="css/lumen.css">
+<script src="js/site.js"></script>
 </head>
 <body>
-
-<!-- NAV -->
-<nav>
-  <a class="nav-mark" href="index.html" aria-label="Lumen Solutions LLC home">
-    <span class="nav-mark-lumen">LUMEN</span>
-    <span class="nav-mark-solutions">Solutions LLC</span>
-  </a>
-  <div class="nav-actions">
-    <button class="nav-toggle" onclick="toggleTheme()" aria-label="Toggle light/dark">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <path id="icon-moon" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        <g id="icon-sun" style="display:none">
-          <circle cx="12" cy="12" r="5"/>
-          <line x1="12" y1="1" x2="12" y2="3"/>
-          <line x1="12" y1="21" x2="12" y2="23"/>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-          <line x1="1" y1="12" x2="3" y2="12"/>
-          <line x1="21" y1="12" x2="23" y2="12"/>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-        </g>
-      </svg>
-      <span class="nav-toggle-label" id="toggle-label">Light</span>
-    </button>
-    <a class="btn-chat" href="chat.html">Chat with Lumen</a>
-    <a class="btn-contact" href="contact.html">Contact Us</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="mark" href="index.html" aria-label="Lumen Solutions LLC, home"><b>LUMEN</b><span>SOLUTIONS LLC</span></a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="services.html">Services</a></li><li><a href="nonprofits.html">For nonprofits</a></li><li><a href="about-richard.html">About</a></li><li><a href="contact.html">Contact</a></li>
+      <li><a class="btn compact" href="chat.html">Try the chatbot</a></li>
+      <li><button class="theme-toggle" id="theme-toggle" type="button">Dark mode</button></li>
+    </ul>
   </div>
-  <button class="nav-hamburger" onclick="toggleMobile()" aria-label="Open menu">&#9776;</button>
-</nav>
-
-<div class="mobile-menu" id="mobile-menu" role="navigation">
-  <a href="index.html" class="mm-item" aria-current="page"><i class="ti ti-home"></i>Home</a>
-  <a href="about-richard.html" class="mm-item"><i class="ti ti-user"></i>About Richard</a>
-  <a href="about-lumen.html" class="mm-item"><i class="ti ti-sparkles"></i>About Lumen</a>
-  <a href="chat.html" class="mm-item mm-item--chat"><i class="ti ti-message-circle"></i>Chat with Lumen</a>
-  <a href="play.html" class="mm-item mm-item--play"><i class="ti ti-device-gamepad"></i>Space Invaders</a>
-  <a href="contact.html" class="mm-item mm-item--contact"><i class="ti ti-mail"></i>Contact Us</a>
-</div>
-
-<main>
-<!-- HERO -->
+</header>
+<main id="main">
 <section class="hero">
-<h1 class="sr-only">Lumen Solutions LLC — Practical AI Consulting</h1>
-
-  <div class="mark">
-    <span class="mark-lumen">LUMEN</span>
-    <span class="mark-solutions">SOLUTIONS</span>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>One senior person accountable for your IT and your AI.</h1>
+        <p class="lead">Lumen Solutions gives small businesses and nonprofits a named IT and AI lead. Richard oversees your vendors, rolls out AI your staff will use every day, and builds the automations and reports you've been waiting on.</p>
+        <div class="actions"><a class="btn" href="#first-step">See the first step</a><a class="btn quiet" href="#see-it-work">Try the demos</a></div>
+        <div class="person">
+          <img src="images/richard-wherry.jpg" alt="Richard Wherry" width="68" height="68">
+          <p><strong>You work with Richard Wherry directly.</strong> 21 years in data and analytics, now building and running working AI. <a href="about-richard.html">About Richard</a></p>
+        </div>
+      </div>
+      <div class="demo" data-handbook-demo="3">
+  <div class="demo-bar"><b>Ask the handbook</b><span>Demo, sample data</span></div>
+  <div class="demo-body">
+    <p>A staff assistant for an invented nonprofit. Choose a question a new employee might ask.</p>
+    <div class="picks"></div>
+    <div class="answer" aria-live="polite"><p class="empty">The answer appears here, with the handbook section it came from.</p></div>
   </div>
-  <div class="hero-rule"></div>
-  <p class="tagline">Keeping the lights on.</p>
-  <a class="scroll-hint" href="#value-prop" aria-label="Scroll down">
-    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-  </a>
+  <div class="demo-foot"><span>Built by Lumen.</span><a href="demo-handbook.html">Open the full demo</a></div>
+</div>
+    </div>
+  </div>
 </section>
-
-<!-- VALUE PROP -->
-<div class="section-inner value-prop" id="value-prop">
-  <div class="section-rule"></div>
-  <p class="value-quote">
-    A <strong>trusted human partner</strong> who sits with clients, understands the problem from their level, defines what success looks like, and delivers &mdash; with a capable AI layer that makes the <strong>unsolvable solvable</strong>.
-  </p>
-</div>
-
-<!-- SERVICES -->
-<div class="section-inner">
-  <div class="section-rule"></div>
-  <span class="section-label">Services</span>
-  <div class="services-grid">
-    <div class="service-card">
-      <div class="service-name">Advise</div>
-      <div class="service-stripe"></div>
-      <p class="service-desc">AI strategy, roadmap, and organizational readiness. For leaders who need to know where to go before they can move.</p>
+<section id="first-step" class="tinted">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Start with a Readiness Review</h2>
+      <p class="lead">Before you spend on tools or projects, find out where you stand. Richard reviews your IT setup, your vendors and where AI would help, and gives you a written plan you can act on with or without Lumen.</p>
     </div>
-    <div class="service-card">
-      <div class="service-name">Deliver</div>
-      <div class="service-stripe"></div>
-      <p class="service-desc">AI tool builds, automations, BI systems, and reporting infrastructure. Project-based. Shipped.</p>
-    </div>
-    <div class="service-card">
-      <div class="service-name">Embed</div>
-      <div class="service-stripe"></div>
-      <p class="service-desc">Fractional AI lead. Ongoing capacity inside your organization, for as long as you need it.</p>
-    </div>
-  </div>
-</div>
-
-<!-- WORK / PROOF -->
-<div class="section-inner">
-  <div class="section-rule"></div>
-  <span class="section-label">Delivered</span>
-
-  <div class="work-card">
-    <div class="work-card-header">
+    <dl class="strip" style="margin-top:0">
+  <div><dt>The first step</dt><dd>Readiness Review</dd></div>
+  <div><dt>Led by</dt><dd>Richard Wherry</dd></div>
+  <div><dt>Takes</dt><dd>About two weeks</dd></div>
+  <div><dt>Fixed fee</dt><dd>From $2,100</dd></div>
+  <div><dt>Commitment</dt><dd>None beyond the review</dd></div>
+</dl>
+    <div class="hero-grid" style="margin-top:40px;gap:40px">
       <div>
-        <p class="work-org">Dayton-Area Nonprofit &middot; Animal Welfare</p>
-        <h3 class="work-title">Custom AI Assistant &mdash; Major Gifts Program</h3>
+        <h3>What the fee covers</h3>
+        <ul style="margin:10px 0 0 1.1em">
+          <li>Up to three conversations with your staff</li>
+          <li>A review of your current systems and technology vendors</li>
+          <li>A written report with findings and a 90-day plan</li>
+          <li>A readout meeting to walk through it</li>
+        </ul>
       </div>
-      <div class="work-stat">
-        <span class="work-stat-num">Daily active use</span>
-        <span class="work-stat-label">within weeks<br>of deployment</span>
-      </div>
-    </div>
-    <p class="work-body">A Dayton-area animal-welfare nonprofit needed to accelerate their major gifts program &mdash; a $10k+/year donor initiative critical to 2027 budget planning. The engagement ran from discovery to production deployment: a custom Claude-powered AI assistant built end-to-end, enabling communications and donor relations leadership to accelerate major donor campaign development and employee handbook modernization.</p>
-    <p class="work-body">Delivered two primary assets in the first consulting session: a major gifts prospect tracker and a session summary with a clear forward roadmap. The assistant reached daily active use within weeks of launch. Engagement active; client in early deployment across donor listing and campaign communications workflows.</p>
-    <div class="work-tags">
-      <span class="work-tag">Agentic Workflow Design</span>
-      <span class="work-tag">LLM Integration</span>
-      <span class="work-tag">Nonprofit</span>
-      <span class="work-tag">Donor Relations</span>
-      <span class="work-tag">Claude API</span>
-    </div>
-  </div>
-
-  <div class="section-rule" style="margin-top: 56px;"></div>
-  <span class="section-label">In Motion</span>
-
-  <div class="work-card pipeline">
-    <div class="work-card-header">
       <div>
-        <p class="work-org">Internal Build &middot; Lumen Solutions LLC</p>
-        <h3 class="work-title">LumenSeek &mdash; AI-Native Job Search Engine</h3>
+        <h3>If you keep going</h3>
+        <p style="margin-top:10px">The full fee is credited toward any project of $5,000 or more that starts within 60 days of your readout.</p>
+        <div class="actions" style="margin-top:20px">
+          <a class="btn" href="sample-readiness-review.html">Read a sample report</a>
+          <a class="btn quiet" href="contact.html">Ask about a review</a>
+        </div>
       </div>
-      <div class="work-stat">
-        <span class="work-stat-num">216</span>
-        <span class="work-stat-label">positions scored<br>past the research gate</span>
-      </div>
-    </div>
-    <p class="work-body">Built to solve a real problem: the job search itself. LumenSeek runs Claude-API scoring across a live sourcing pipeline &mdash; parallel intake lanes feeding a single position board, every row researched and scored before it&rsquo;s worth a human&rsquo;s attention.</p>
-    <p class="work-body">We run our own tooling on ourselves. The same architecture that scores a job posting is the architecture behind every other build in this practice.</p>
-    <div class="work-tags">
-      <span class="work-tag">Claude API</span>
-      <span class="work-tag">Agentic Scoring</span>
-      <span class="work-tag">Internal Tooling</span>
     </div>
   </div>
-
-  <div class="work-card pipeline">
-    <div class="work-card-header">
+</section>
+<section id="services">
+  <div class="wrap">
+    <div class="section-head"><h2>What Lumen does</h2><p>Four services. You get a written price before any work starts.</p></div>
+    <div class="services"><div class="service">
+      <div class="verb">Lead</div>
+      <div><h3>IT leadership and vendor oversight</h3><p>For organizations with no IT director. Richard sets the direction, manages your technology vendors and answers to your leadership team. Day-to-day help desk tickets are handled by a partner IT provider that Richard manages for you.</p></div>
+      <div class="price"><b>From $2,000</b><span>per month</span><span>Partner help desk quoted separately</span></div>
+    </div>
+<div class="service">
+      <div class="verb">Adopt</div>
+      <div><h3>AI rollout and office hours</h3><p>For teams that want AI in daily use, safely. Richard sets up Claude for your organization, writes a usage policy your staff will read, trains them, and holds on-demand office hours for the questions that come up afterward.</p><a class="see" href="demo-handbook.html">See it work: Ask the handbook</a></div>
+      <div class="price"><b>From $3,500</b><span>per rollout</span><b>From $500</b><span>per month for office hours</span><span>Claude licences not included</span></div>
+    </div>
+<div class="service">
+      <div class="verb">Automate</div>
+      <div><h3>Automation, chatbots and reporting</h3><p>For the task that eats hours every week. Richard builds small, working tools: a chatbot that answers from your own documents, a report that assembles itself, a hand-off that no longer needs retyping.</p><a class="see" href="chat.html">See it work: the chatbot on this site</a></div>
+      <div class="price"><b>From $1,500</b><span>per build</span></div>
+    </div>
+<div class="service">
+      <div class="verb">Deliver</div>
+      <div><h3>Project leadership</h3><p>For a technology project that needs someone in charge: a system change, a data clean-up, a new tool going live. Richard runs it from kickoff to hand-over and keeps your vendors on schedule.</p></div>
+      <div class="price"><b>From $5,000</b><span>per project</span></div>
+    </div></div>
+    <p style="margin-top:28px"><a href="services.html">See what each service includes</a></p>
+  </div>
+</section>
+<section id="see-it-work" class="tinted">
+  <div class="wrap">
+    <div class="section-head"><h2>See it work</h2><p>You can try these now. Each one is the kind of thing Lumen builds or delivers.</p></div>
+    <div class="shelf">
+      <a href="sample-readiness-review.html"><h3>A sample Readiness Review</h3><p>The full report an organization receives after the first step: findings, a vendor list and a 90-day plan.</p><span class="go">Read the report</span></a>
+      <a href="demo-handbook.html"><h3>Ask the handbook</h3><p>A staff assistant that answers from an employee handbook and shows the section each answer came from.</p><span class="go">Try the assistant</span></a>
+      <a href="readiness-check.html"><h3>Two-minute readiness check</h3><p>Five questions about your own organization, and an instant read on where to start.</p><span class="go">Take the check</span></a>
+    </div>
+    <p class="confidential">Demos use sample data from an invented organization. Client work stays confidential.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head"><h2>How an engagement runs</h2></div>
+    <ol class="steps">
+      <li><h3>Review</h3><p>Richard learns how your organization runs today and writes down what he finds.</p></li>
+      <li><h3>Plan</h3><p>You get a 90-day plan with costs, owners and the order to do things in.</p></li>
+      <li><h3>Build</h3><p>The work gets done in small pieces your staff can start using right away.</p></li>
+      <li><h3>Run</h3><p>Richard stays on as your accountable lead, or hands over cleanly. Your choice.</p></li>
+    </ol>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="about-grid">
+      <img src="images/richard-wherry.jpg" alt="Richard Wherry, founder of Lumen Solutions" width="300" height="400">
       <div>
-        <p class="work-org">Multiple Sectors &middot; Ohio &amp; Remote</p>
-        <h3 class="work-title">Active Consulting Pipeline</h3>
-      </div>
-      <div class="work-stat">
-        <span class="work-stat-num">Multiple threads</span>
-        <span class="work-stat-label">in conversation<br>across sectors</span>
+        <h2>The person you're hiring</h2>
+        <p style="margin-top:16px">Richard Wherry spent 21 years building analytics teams and reporting systems inside large companies, including a 12-person analyst team at a national retailer. In 2026 he founded Lumen Solutions to bring that experience, and working AI, to organizations that don't have an IT department.</p>
+        <p>He works alongside Lumen, an AI partner he built and uses every day. The AI makes the work faster. The judgment and the accountability are his.</p>
+        <p><a href="about-richard.html">More about Richard</a></p>
       </div>
     </div>
-    <p class="work-body">Active conversations across nonprofit, fintech, enterprise, and startup contexts. Every engagement starts the same way: a listening session, a clear problem statement, and an honest assessment of fit. Some become full engagements. All become better-informed organizations.</p>
-    <div class="work-tags">
-      <span class="work-tag">AI Strategy</span>
-      <span class="work-tag">Discovery</span>
-      <span class="work-tag">Scoping</span>
-    </div>
   </div>
-</div>
-
-<!-- THE TWO OF US -->
-<div class="section-inner" style="padding-top: 0;">
-  <div class="section-rule"></div>
-  <span class="section-label">The Partnership</span>
-  <p class="value-quote" style="text-align: left; max-width: 700px; margin-bottom: 48px; font-size: clamp(18px, 2.2vw, 26px);">Every engagement is <strong>two perspectives working as one</strong> &mdash; a human who finds the system underneath, and an AI that never loses the thread.</p>
-  <div class="partners-grid">
-    <a class="partner-card partner-card--blue" href="about-richard.html">
-      <p class="partner-role">The Human &middot; Principal</p>
-      <h3 class="partner-name">Richard</h3>
-      <p class="partner-body">Twenty-one years finding the real problem underneath, and the relationship that carries an engagement. He is where the light starts.</p>
-      <span class="partner-cta">About Richard &rarr;</span>
-    </a>
-    <a class="partner-card partner-card--purple" href="about-lumen.html">
-      <p class="partner-role partner-role--purple">The AI Partner &middot; Chief of Staff</p>
-      <h3 class="partner-name partner-name--purple">Lumen</h3>
-      <p class="partner-body">One continuous partner that compounds with every session and never sleeps &mdash; the measure of what actually reaches you.</p>
-      <span class="partner-cta partner-cta--purple">About Lumen &rarr;</span>
-    </a>
+</section>
+<section class="closing">
+  <div class="wrap">
+    <h2>Talk to Richard</h2>
+    <p class="lead" style="margin-top:12px">Tell him what you're dealing with. You'll get a straight answer on whether Lumen is the right fit.</p>
+    <div class="actions"><a class="btn" href="contact.html">Send a message</a><a class="btn quiet" href="chat.html">Try the chatbot first</a></div>
   </div>
-</div>
-
-<!-- CTA -->
-<div class="cta-inner">
-  <h2 class="cta-heading">Start<br>Somewhere.</h2>
-  
-  <div class="cta-buttons">
-    <a class="btn-cta-primary" href="chat.html">Explore it with Lumen &rarr;</a>
-    <a class="btn-cta-secondary" href="mailto:rmwherry@gmail.com">Talk to Richard &rarr;</a>
-  </div>
-</div>
-
-<!-- FOOTER -->
+</section>
 </main>
-
-<footer>
-  <span class="footer-copy">&copy; 2026 Lumen Solutions LLC &middot; Oxford, OH</span>
-  <div class="footer-links">
-    <a href="https://www.linkedin.com/in/richardmwherry" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="mailto:rmwherry@gmail.com">Email</a>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Lumen Solutions LLC. Southwest Ohio. Keeping the lights on.</p>
+    <ul>
+      <li><a href="mailto:rmwherry@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/company/lumen-solutions-llc/" rel="noopener">Lumen on LinkedIn</a></li>
+      <li><a href="https://www.linkedin.com/in/richardmwherry/" rel="noopener">Richard on LinkedIn</a></li>
+      <li><a href="about-lumen.html">About Lumen, the AI</a></li>
+      <li><a href="play.html">Space Invaders</a></li>
+    </ul>
   </div>
 </footer>
-
-<script>
-  function toggleTheme() {
-    const html = document.documentElement;
-    const dark = html.getAttribute('data-theme') === 'dark';
-    html.setAttribute('data-theme', dark ? 'light' : 'dark');
-    document.getElementById('toggle-label').textContent = dark ? 'Dark' : 'Light';
-    document.getElementById('icon-moon').style.display = dark ? 'none' : '';
-    document.getElementById('icon-sun').style.display  = dark ? ''     : 'none';
-  }
-  function toggleMobile() {
-    document.getElementById('mobile-menu').classList.toggle('open');
-  }
-</script>
 </body>
 </html>

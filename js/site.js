@@ -1,0 +1,136 @@
+/* Lumen Solutions LLC — shared script: theme, menu, and the on-page demos.
+   Nothing on this site's demos is sent anywhere; they run in the browser. */
+
+(function () {
+  var root = document.documentElement;
+
+  // ── Theme: light by default, remembered per browser ──
+  function label() {
+    var b = document.getElementById('theme-toggle');
+    if (b) b.textContent = root.getAttribute('data-theme') === 'dark' ? 'Light mode' : 'Dark mode';
+  }
+  try {
+    var saved = localStorage.getItem('lumen-theme');
+    if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+  } catch (e) {}
+  document.addEventListener('DOMContentLoaded', function () {
+    label();
+    var t = document.getElementById('theme-toggle');
+    if (t) t.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('lumen-theme', next); } catch (e) {}
+      label();
+    });
+
+    // ── Small-screen menu ──
+    var m = document.getElementById('menu-btn'), links = document.getElementById('nav-links');
+    if (m && links) m.addEventListener('click', function () {
+      var open = links.classList.toggle('open');
+      m.setAttribute('aria-expanded', open ? 'true' : 'false');
+      m.textContent = open ? 'Close' : 'Menu';
+    });
+
+    document.querySelectorAll('[data-handbook-demo]').forEach(initHandbook);
+    var check = document.getElementById('readiness-check');
+    if (check) initCheck(check);
+  });
+
+  // ── Demo: Ask the handbook ──
+  // Sample organization and handbook are invented. Answers were generated ahead of
+  // time from the sample handbook, so the demo costs nothing to run.
+  var HANDBOOK = [
+    { q: 'How much notice do I need to give for vacation?',
+      a: 'Two weeks for any time off of three days or more. Shorter absences need two working days. Enter the request in the HR system and your supervisor approves it there.',
+      s: 'Section 4.2, Paid time off',
+      x: '"Requests for three or more consecutive days must be submitted at least two weeks in advance. Requests for one or two days require two working days’ notice."' },
+    { q: 'Can I paste client information into an AI tool?',
+      a: 'Only into the organization’s approved AI workspace, and only what the task needs. Never put client names, health details or financial details into a personal AI account.',
+      s: 'Section 7.6, Use of AI tools',
+      x: '"Staff may use the approved AI workspace for client-related work. Client-identifying information must not be entered into any personal or unapproved AI service."' },
+    { q: 'What is the mileage reimbursement rate?',
+      a: 'The handbook doesn’t give a number. It says mileage is paid at the current IRS rate, and that Finance posts the figure each January. Ask Finance for this year’s rate.',
+      s: 'Section 6.2, Travel and mileage',
+      x: '"Business mileage in a personal vehicle is reimbursed at the IRS standard rate in effect on the date of travel."' },
+    { q: 'A donor asked to be taken off the mailing list. What do I do?',
+      a: 'Forward the request to the Development office within two business days. Don’t change the donor record yourself. Development makes the change and confirms it with the donor.',
+      s: 'Section 9.1, Donor requests',
+      x: '"Requests to change contact preferences are forwarded to Development within two business days. Only Development staff edit donor records."' },
+    { q: 'Can I use my personal phone for work email?',
+      a: 'Yes, if the phone has a passcode and you use the organization’s email app. Don’t save client records to the phone, and report a lost phone to IT within 24 hours.',
+      s: 'Section 7.3, Personal devices',
+      x: '"Personal phones may access work email through the approved app when protected by a passcode. Loss or theft must be reported to IT within 24 hours."' }
+  ];
+
+  function initHandbook(el) {
+    var limit = parseInt(el.getAttribute('data-handbook-demo'), 10) || HANDBOOK.length;
+    var picks = el.querySelector('.picks'), out = el.querySelector('.answer');
+    HANDBOOK.slice(0, limit).forEach(function (item) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'pick'; b.textContent = item.q;
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () {
+        picks.querySelectorAll('.pick').forEach(function (p) { p.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true');
+        out.textContent = '';
+        var p = document.createElement('p'); p.textContent = item.a;
+        var s = document.createElement('div'); s.className = 'source';
+        var sb = document.createElement('b'); sb.textContent = 'Source: ' + item.s;
+        s.appendChild(sb); s.appendChild(document.createTextNode(item.x));
+        out.appendChild(p); out.appendChild(s);
+      });
+      picks.appendChild(b);
+    });
+  }
+
+  // ── Demo: two-minute readiness check ──
+  var NOTES = {
+    owner:   'Name one person who is accountable for IT and AI decisions. Without an owner, vendors set the direction.',
+    vendors: 'List every technology vendor with its cost, renewal date and internal owner. Most organizations find at least one they no longer need.',
+    ai:      'Staff are likely already using AI on their own. Pick one approved tool and write a one-page policy before client or donor data ends up somewhere it shouldn’t.',
+    reports: 'Pick the one report that costs the most staff time each month and automate that first.',
+    access:  'Turn on two-step sign-in for email, and write down who removes access when someone leaves.'
+  };
+  function initCheck(form) {
+    var out = document.getElementById('check-result');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var keys = ['owner', 'vendors', 'ai', 'reports', 'access'], score = 0, todo = [], missing = false;
+      keys.forEach(function (k) {
+        var c = form.querySelector('input[name="' + k + '"]:checked');
+        if (!c) { missing = true; return; }
+        var v = parseInt(c.value, 10); score += v;
+        if (v < 2) todo.push(NOTES[k]);
+      });
+      out.hidden = false; out.textContent = '';
+      var h = document.createElement('h2'), p = document.createElement('p');
+      if (missing) {
+        h.textContent = 'Answer all five questions';
+        p.textContent = 'One or more questions has no answer selected. Choose the closest option for each, then select "Show my result" again.';
+        out.appendChild(h); out.appendChild(p); out.focus(); return;
+      }
+      if (score >= 8) {
+        h.textContent = 'In good shape: ' + score + ' of 10';
+        p.textContent = 'The basics are in place. The value for you is in the next layer: rolling AI out properly and automating the work that still eats staff time.';
+      } else if (score >= 4) {
+        h.textContent = 'Partly there: ' + score + ' of 10';
+        p.textContent = 'Some things are handled and some are running on habit. That is the most common result, and the gaps below are usually quick to close.';
+      } else {
+        h.textContent = 'Running on luck: ' + score + ' of 10';
+        p.textContent = 'Things work today because people make them work. Nothing here is unusual for a lean organization, and the first fixes are not expensive.';
+      }
+      out.appendChild(h); out.appendChild(p);
+      if (todo.length) {
+        var ul = document.createElement('ul');
+        todo.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+        out.appendChild(ul);
+      }
+      var a = document.createElement('a'); a.className = 'btn'; a.href = 'index.html#first-step';
+      a.textContent = 'See the Readiness Review';
+      var s = document.createElement('p'); s.className = 'small'; s.style.marginTop = '14px';
+      s.textContent = 'Your answers stayed in your browser. Nothing was sent or saved.';
+      out.appendChild(a); out.appendChild(s);
+      out.focus();
+    });
+  }
+})();

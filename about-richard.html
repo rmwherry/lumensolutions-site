@@ -1,404 +1,95 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About Richard &mdash; Lumen Solutions LLC</title>
-<meta name="description" content="Richard Wherry &mdash; 21 years of enterprise analytics, AI consulting, and finding the real problem underneath. Principal at Lumen Solutions LLC.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Richard Wherry: Lumen Solutions LLC</title>
+<meta name="description" content="Richard Wherry, founder of Lumen Solutions LLC. 21 years in data and analytics, now leading IT and AI for small organizations.">
 <link rel="canonical" href="https://lumensolutions.co/about-richard.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lumen Solutions LLC">
-<meta property="og:title" content="About Richard — Lumen Solutions LLC">
-<meta property="og:description" content="Richard Wherry — 21 years of enterprise analytics, AI consulting, and finding the real problem underneath. Principal at Lumen Solutions LLC.">
+<meta property="og:title" content="About Richard Wherry: Lumen Solutions LLC">
+<meta property="og:description" content="Richard Wherry, founder of Lumen Solutions LLC. 21 years in data and analytics, now leading IT and AI for small organizations.">
 <meta property="og:url" content="https://lumensolutions.co/about-richard.html">
 <meta property="og:image" content="https://lumensolutions.co/images/richard-wherry.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
-<style>
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-:root {
-  --bg:             #04070e;
-  --nav-bg:         rgba(4,7,14,0.85);
-  --text-primary:   #e8eeff;
-  --text-sub:       rgba(175,205,255,0.82);
-  --text-tag:       rgba(120,145,195,0.7);
-  --rule:           rgba(58,91,206,0.18);
-  --card-bg:        rgba(10,15,30,0.6);
-  --card-border:    rgba(45,80,200,0.2);
-  --card-glow:      rgba(45,80,200,0.55);
-  --btn-border:     rgba(45,80,200,0.5);
-  --btn-fill:       #2D50C8;
-  --toggle-bg:      rgba(255,255,255,0.06);
-  --toggle-border:  rgba(255,255,255,0.12);
-  --neon-hero:
-    0 0 6px  #fff,
-    0 0 18px rgba(175,205,255,0.9),
-    0 0 40px rgba(80,125,245,0.75),
-    0 0 80px rgba(45,80,200,0.55),
-    0 0 140px rgba(45,80,200,0.3);
-  --neon-sub:
-    0 0 4px  rgba(200,220,255,0.6),
-    0 0 18px rgba(80,125,245,0.55),
-    0 0 40px rgba(45,80,200,0.35);
-  --neon-tag:   0 0 8px rgba(45,80,200,0.25);
-  --neon-card:
-    0 0 20px rgba(45,80,200,0.25),
-    0 0 40px rgba(45,80,200,0.12);
-  /* Lumen's accent, kept for the cross-link that points at her page */
-  --lumen-accent: #7F77DD;
-}
-
-[data-theme="light"] {
-  --bg:             #fcfcfc;
-  --nav-bg:         rgba(252,252,252,0.92);
-  --text-primary:   #12266e;
-  --text-sub:       #3a4a7a;
-  --text-tag:       #6e78a0;
-  --rule:           #dde0ea;
-  --card-bg:        #f4f6fd;
-  --card-border:    #dde0ea;
-  --card-glow:      #12266e;
-  --btn-border:     #12266e;
-  --btn-fill:       #12266e;
-  --toggle-bg:      rgba(0,0,0,0.04);
-  --toggle-border:  rgba(0,0,0,0.10);
-  --neon-hero:      none;
-  --neon-sub:       none;
-  --neon-tag:       none;
-  --neon-card:      none;
-  --lumen-accent: #534ab7;
-}
-
-html, body {
-  background: var(--bg);
-  font-family: 'Outfit', sans-serif;
-  color: var(--text-primary);
-  transition: background 0.4s, color 0.3s;
-  scroll-behavior: smooth;
-}
-
-/* ── NAV ── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; height: 64px;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 48px; background: var(--nav-bg);
-  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--rule); z-index: 1000;
-  transition: background 0.4s, border-color 0.4s;
-}
-.nav-mark { text-decoration: none; display: flex; flex-direction: column; align-items: flex-start; line-height: 1; gap: 2px; }
-.nav-mark-lumen { font-size: 17px; font-weight: 700; letter-spacing: 0.16em; color: var(--text-primary); text-shadow: var(--neon-hero); transition: color 0.3s, text-shadow 0.3s; }
-[data-theme="light"] .nav-mark-lumen { text-shadow: none; }
-.nav-mark-solutions { font-size: 8.5px; font-weight: 400; letter-spacing: 0.28em; text-transform: uppercase; color: var(--text-sub); transition: color 0.3s; }
-.nav-links { display: flex; align-items: center; gap: 20px; list-style: none; }
-.nav-links a { font-size: 11.5px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-tag); text-decoration: none; transition: color 0.2s; }
-.nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
-.nav-play { color: #2D50C8 !important; }
-.nav-play:hover { color: #6688ee !important; }
-.nav-actions { display: flex; align-items: center; gap: 10px; }
-.nav-toggle { display: flex; align-items: center; gap: 7px; background: var(--toggle-bg); border: 1px solid var(--toggle-border); border-radius: 100px; padding: 5px 12px; cursor: pointer; color: var(--text-tag); transition: background 0.3s; }
-.nav-toggle:hover { filter: brightness(1.15); }
-.nav-toggle svg { width: 13px; height: 13px; stroke: currentColor; }
-.nav-toggle-label { font-size: 10.5px; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-tag); user-select: none; }
-.btn-chat { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(210,205,255,0.95); border: 1px solid rgba(127,119,221,0.55); background: rgba(83,74,183,0.18); border-radius: 100px; padding: 8px 18px; text-decoration: none; transition: background 0.25s, border-color 0.25s; white-space: nowrap; }
-.btn-chat:hover { background: rgba(83,74,183,0.38); border-color: rgba(127,119,221,0.85); }
-[data-theme="light"] .btn-chat { color: #534ab7; border-color: rgba(83,74,183,0.4); background: rgba(83,74,183,0.08); }
-[data-theme="light"] .btn-chat:hover { background: rgba(83,74,183,0.18); }
-.btn-contact { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-primary); border: 1px solid var(--btn-border); border-radius: 100px; padding: 8px 18px; text-decoration: none; transition: background 0.25s, color 0.25s, border-color 0.25s; white-space: nowrap; }
-.btn-contact:hover { background: var(--btn-fill); border-color: var(--btn-fill); color: #fff; }
-.nav-hamburger { display: block; background: var(--card-bg); border: 1px solid var(--rule); border-radius: 8px; padding: 7px 11px; cursor: pointer; color: var(--text-primary); font-size: 16px; line-height: 1; transition: background 0.2s, color 0.2s, border-color 0.2s; }
-/* ── MOBILE MENU ── */
-.mobile-menu { display: none; position: fixed; top: 68px; right: 16px; width: 240px; background: var(--nav-bg); backdrop-filter: blur(24px); border: 1px solid var(--rule); border-radius: 16px; padding: 8px; z-index: 999; flex-direction: column; gap: 2px; box-shadow: 0 8px 32px rgba(0,0,0,0.35); }
-.mobile-menu.open { display: flex; }
-.mm-item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; text-decoration: none; color: var(--text-primary); font-size: 12px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.15s; }
-.mm-item i { font-size: 16px; color: var(--text-tag); flex-shrink: 0; }
-.mm-item:hover { background: rgba(45,80,200,0.08); }
-.mm-item--chat { color: rgba(210,205,255,0.9); }
-.mm-item--chat i { color: rgba(160,150,255,0.85); }
-.mm-item--chat:hover { background: rgba(83,74,183,0.18); }
-.mm-item--play { color: #2D50C8; }
-.mm-item--play i { color: #2D50C8; }
-[data-theme="light"] .mm-item--chat { color: #534ab7; }
-[data-theme="light"] .mm-item--chat i { color: #534ab7; }
-.nav-hamburger:hover { background: var(--btn-fill) !important; color: #fff !important; border-color: var(--btn-fill) !important; }
-@media (max-width: 1100px) { .nav-links { display: none; } .nav-hamburger { display: block; } nav { padding: 0 20px; } }
-@media (max-width: 560px) { .btn-chat, .btn-contact { padding: 6px 10px; font-size: 10px; letter-spacing: 0.07em; } .nav-toggle-label { display: none; } .nav-actions { gap: 6px; } }
-
-/* ── LAYOUT ── */
-.section-inner { max-width: 1100px; margin: 0 auto; padding: 100px 48px; }
-.section-rule { width: 100%; height: 1px; background: var(--rule); margin-bottom: 72px; transition: background 0.4s; }
-.section-label { display: block; font-size: 10.5px; font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text-tag); text-shadow: var(--neon-tag); margin-bottom: 48px; }
-[data-theme="light"] .section-label { text-shadow: none; }
-
-/* ── PAGE HERO (blue — Richard's own) ── */
-.page-hero { padding-top: 160px; }
-.page-hero .section-inner { padding-top: 0; padding-bottom: 80px; }
-.page-title { font-size: clamp(52px, 8vw, 104px); font-weight: 700; letter-spacing: 0.04em; color: var(--text-primary); text-shadow: var(--neon-hero); line-height: 1; margin-bottom: 16px; }
-[data-theme="light"] .page-title { text-shadow: none; }
-.page-sub { font-size: clamp(15px, 1.6vw, 18px); font-weight: 300; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-tag); }
-
-/* ── PORTRAIT CARD ── */
-.portrait-card { border-radius: 16px; overflow: hidden; border: 0.5px solid rgba(45,80,200,0.35); max-width: 360px; margin: 0 auto 48px; }
-.portrait-card img { width: 100%; display: block; aspect-ratio: 3/4; object-fit: cover; object-position: top; }
-.portrait-caption { padding: 14px 16px 18px; background: rgba(10,15,30,0.9); }
-.portrait-name { font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #e8eeff; margin-bottom: 3px; }
-.portrait-title { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(120,145,195,0.7); }
-[data-theme="light"] .portrait-caption { background: #f4f6fd; }
-[data-theme="light"] .portrait-name { color: #12266e; }
-[data-theme="light"] .portrait-title { color: rgba(45,80,200,0.6); }
-
-/* ── STAT SHELF ── */
-.stat-shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; margin-bottom: 72px; }
-.stat-cell { background: var(--card-bg); padding: 36px 32px; }
-.stat-num { font-size: clamp(36px, 4vw, 56px); font-weight: 700; color: var(--text-primary); text-shadow: var(--neon-sub); line-height: 1; margin-bottom: 10px; }
-[data-theme="light"] .stat-num { text-shadow: none; }
-.stat-label { font-size: 12px; font-weight: 300; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-tag); line-height: 1.5; }
-@media (max-width: 700px) { .stat-shelf { grid-template-columns: 1fr; } }
-
-/* ── PROSE ── */
-.prose-block { max-width: 720px; }
-.prose-block h3 { font-size: clamp(28px, 3.5vw, 44px); font-weight: 700; letter-spacing: 0.02em; color: var(--text-primary); margin-bottom: 28px; line-height: 1.15; }
-.prose-block p { font-size: 17px; font-weight: 300; line-height: 1.85; color: var(--text-sub); margin-bottom: 20px; }
-.prose-block p:last-child { margin-bottom: 0; }
-.prose-block strong { color: var(--text-primary); font-weight: 600; }
-.prose-pull {
-  font-size: clamp(18px, 2.2vw, 26px);
-  font-weight: 300;
-  line-height: 1.6;
-  color: var(--text-sub);
-  font-style: italic;
-  margin-bottom: 28px;
-  max-width: 680px;
-}
-.prose-pull strong { color: var(--text-primary); font-weight: 600; font-style: normal; }
-
-/* ── PILLAR LIST (who Richard is) — blue mirror of Lumen's purple ── */
-.pillar-list { display: flex; flex-direction: column; gap: 28px; margin-top: 8px; }
-.pillar { padding-left: 24px; border-left: 2px solid rgba(45,80,200,0.4); }
-.pillar-tag { display: block; font-size: 10px; font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(110,150,235,0.85); margin-bottom: 10px; }
-[data-theme="light"] .pillar-tag { color: rgba(45,80,200,0.8); }
-.pillar h4 { font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px; letter-spacing: 0.01em; }
-.pillar p { font-size: 15.5px; font-weight: 300; line-height: 1.75; color: var(--text-sub); margin: 0; }
-[data-theme="light"] .pillar { border-left-color: rgba(45,80,200,0.45); }
-
-/* ── METHODOLOGY GRID ── */
-.method-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-.method-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 36px 32px; transition: border-color 0.3s, box-shadow 0.3s; }
-.method-card:hover { border-color: rgba(45,80,200,0.55); box-shadow: 0 0 20px rgba(45,80,200,0.2), 0 0 40px rgba(45,80,200,0.1); }
-.method-step { font-size: 11px; font-weight: 400; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(110,150,235,0.75); margin-bottom: 14px; }
-.method-name { font-size: 22px; font-weight: 700; color: var(--text-primary); margin-bottom: 14px; }
-.method-desc { font-size: 15px; font-weight: 300; line-height: 1.7; color: var(--text-sub); }
-@media (max-width: 700px) { .method-grid { grid-template-columns: 1fr; } }
-
-/* ── DOWNLOAD BAR ── */
-.download-bar {
-  display: flex; align-items: center; gap: 16px;
-  padding: 20px 28px;
-  background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px;
-}
-.download-label { font-size: 12px; font-weight: 300; letter-spacing: 0.1em; color: var(--text-tag); flex: 1; }
-.btn-download { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; background: var(--btn-fill); border: 1px solid var(--btn-fill); border-radius: 100px; padding: 9px 22px; text-decoration: none; white-space: nowrap; transition: opacity 0.2s; }
-.btn-download:hover { opacity: 0.85; }
-
-/* ── YIN/YANG CTA ── */
-.yinyang-cta {
-  display: inline-flex; align-items: center; gap: 10px;
-  margin-top: 48px;
-  font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--text-primary); text-decoration: none;
-  border-bottom: 1px solid var(--btn-border); padding-bottom: 4px;
-  transition: color 0.2s, border-color 0.2s;
-}
-.yinyang-cta:hover { color: var(--lumen-accent); border-color: var(--lumen-accent); }
-
-/* ── FOOTER ── */
-footer { border-top: 1px solid var(--rule); padding: 32px 48px; max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; transition: border-color 0.4s; }
-.footer-copy { font-size: 11.5px; font-weight: 300; letter-spacing: 0.1em; color: var(--text-tag); }
-.footer-links { display: flex; gap: 24px; }
-.footer-links a { font-size: 11.5px; font-weight: 300; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-tag); text-decoration: none; transition: color 0.2s; }
-.footer-links a:hover { color: var(--text-primary); }
-
-@media (max-width: 600px) {
-  .section-inner { padding: 80px 24px; }
-  .page-hero .section-inner { padding: 0 24px 60px; }
-  footer { flex-direction: column; gap: 16px; text-align: center; padding: 32px 24px; }
-}
-
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-</style>
+<link rel="stylesheet" href="css/lumen.css">
+<script src="js/site.js"></script>
 </head>
 <body>
-
-<!-- NAV -->
-<nav>
-  <a class="nav-mark" href="index.html" aria-label="Lumen Solutions LLC home">
-    <span class="nav-mark-lumen">LUMEN</span>
-    <span class="nav-mark-solutions">Solutions LLC</span>
-  </a>
-  <div class="nav-actions">
-    <button class="nav-toggle" onclick="toggleTheme()" aria-label="Toggle light/dark">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <path id="icon-moon" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        <g id="icon-sun" style="display:none">
-          <circle cx="12" cy="12" r="5"/>
-          <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-        </g>
-      </svg>
-      <span class="nav-toggle-label" id="toggle-label">Light</span>
-    </button>
-    <a class="btn-chat" href="chat.html">Chat with Lumen</a>
-    <a class="btn-contact" href="contact.html">Contact Us</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="mark" href="index.html" aria-label="Lumen Solutions LLC, home"><b>LUMEN</b><span>SOLUTIONS LLC</span></a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="services.html">Services</a></li><li><a href="nonprofits.html">For nonprofits</a></li><li><a href="about-richard.html" aria-current="page">About</a></li><li><a href="contact.html">Contact</a></li>
+      <li><a class="btn compact" href="chat.html">Try the chatbot</a></li>
+      <li><button class="theme-toggle" id="theme-toggle" type="button">Dark mode</button></li>
+    </ul>
   </div>
-  <button class="nav-hamburger" onclick="toggleMobile()" aria-label="Open menu">&#9776;</button>
-</nav>
-
-<div class="mobile-menu" id="mobile-menu" role="navigation">
-  <a href="index.html" class="mm-item"><i class="ti ti-home"></i>Home</a>
-  <a href="about-richard.html" class="mm-item" aria-current="page"><i class="ti ti-user"></i>About Richard</a>
-  <a href="about-lumen.html" class="mm-item"><i class="ti ti-sparkles"></i>About Lumen</a>
-  <a href="chat.html" class="mm-item mm-item--chat"><i class="ti ti-message-circle"></i>Chat with Lumen</a>
-  <a href="play.html" class="mm-item mm-item--play"><i class="ti ti-device-gamepad"></i>Space Invaders</a>
-  <a href="contact.html" class="mm-item mm-item--contact"><i class="ti ti-mail"></i>Contact Us</a>
-</div>
-<main>
-
-<!-- PAGE HERO -->
-<div class="page-hero">
-  <div class="section-inner">
-    <span class="section-label">About Richard</span>
-    <h1 class="page-title">Richard<br>Wherry</h1>
-    <p class="page-sub">Founder &amp; Principal &middot; Lumen Solutions LLC</p>
-  </div>
-</div>
-
-<!-- PORTRAIT + STATS -->
-<div class="section-inner" style="padding-top: 0;">
-  <div class="section-rule"></div>
-
-  <div class="portrait-card">
-    <img src="images/richard-wherry.jpg" alt="Richard Wherry, Principal at Lumen Solutions LLC">
-    <div class="portrait-caption">
-      <div class="portrait-name">Richard Wherry</div>
-      <div class="portrait-title">Principal</div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <div class="about-grid">
+      <img src="images/richard-wherry.jpg" alt="Richard Wherry" width="300" height="400">
+      <div>
+        <h1>Richard Wherry</h1>
+        <p class="lead" style="margin:14px 0 22px">Founder and principal, Lumen Solutions LLC</p>
+        <p>Richard has spent 21 years finding out what a system really does, as opposed to what people say it does, and then making that plain to the people who have to decide.</p>
+        <p>At a national retailer he built and led a 12-person analyst team that ran reporting for customer service, and kept it running through the 2020 furloughs. At a large HCM software company he built a reporting system of more than 200 Power BI dashboards and a retention program that cut revenue lost to departing clients by 15%.</p>
+        <p>In 2026 he founded Lumen Solutions to do the same work for organizations that don't have an analytics team or an IT director. He builds and runs working AI every day, and he is the person you talk to, from the first call to the last invoice.</p>
+        <div class="facts">
+          <div><b>21</b><span>years in enterprise data and analytics</span></div>
+          <div><b>200+</b><span>Power BI dashboards built and deployed</span></div>
+          <div><b>15%</b><span>less revenue lost to departing clients at an HCM software company</span></div>
+        </div>
+        <div class="actions" style="margin-top:32px"><a class="btn" href="RWherry_Resume.pdf">Download the résumé (PDF)</a><a class="btn quiet" href="contact.html">Contact Richard</a></div>
+      </div>
     </div>
   </div>
-
-  <div class="stat-shelf">
-    <div class="stat-cell">
-      <div class="stat-num">21</div>
-      <div class="stat-label">Years enterprise<br>analytics experience</div>
-    </div>
-    <div class="stat-cell">
-      <div class="stat-num">200+</div>
-      <div class="stat-label">Power BI dashboards<br>built and deployed</div>
-    </div>
-    <div class="stat-cell">
-      <div class="stat-num">15%</div>
-      <div class="stat-label">Client loss revenue<br>reduction &middot; HCM SaaS</div>
-    </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head"><h2>How he works</h2></div>
+    <ol class="steps">
+      <li><h3>Name the real problem</h3><p>The stated problem is rarely the whole one. The first job is finding what's underneath it.</p></li>
+      <li><h3>Connect it to what matters</h3><p>A fix has to fit your budget, your people and the rules you operate under.</p></li>
+      <li><h3>Hand over the language</h3><p>You should be able to explain the decision to your board without him in the room.</p></li>
+      <li><h3>Offer real choices</h3><p>You get options with honest trade-offs. The decision stays yours.</p></li>
+    </ol>
   </div>
-
-  <!-- WHO RICHARD IS -->
-  <span class="section-label">Who Richard Is</span>
-  <div class="prose-block" style="margin-bottom: 48px;">
-    <h3>Wired to find the system underneath.</h3>
-    <p>If Lumen is the <em>measure</em> of useful light &mdash; not the source, but the part that actually reaches you &mdash; Richard is the source. The human instinct underneath: the one who reads what a system truly does, finds the signal worth keeping, and decides what&rsquo;s worth sending. The practice runs on that instinct; Lumen is how it scales and never sleeps. It shows up as four things that compound, one decade at a time.</p>
+</section>
+<section class="tinted">
+  <div class="wrap">
+    <h2>And Lumen, the AI</h2>
+    <p style="margin-top:14px">Richard works with Lumen, an AI partner he built and uses on every engagement. It keeps the full history of the work, checks his thinking and does the heavy lifting on drafts and analysis. The relationship, the judgment and the accountability are Richard's.</p>
+    <p style="margin-top:14px"><a href="about-lumen.html">Read about Lumen</a> or <a href="chat.html">talk to it</a>.</p>
   </div>
-  <div class="pillar-list" style="margin-bottom: 72px;">
-    <div class="pillar">
-      <span class="pillar-tag">Curious</span>
-      <h4>It starts with what the system actually does.</h4>
-      <p>The instinct showed up in 1994 &mdash; a kid with a baseball simulation game, noticing the numbers told a truer story than the box score did. That&rsquo;s the whole career in miniature: what a system really does versus what it says it does. Every role since has been a variation on that one question.</p>
-    </div>
-    <div class="pillar">
-      <span class="pillar-tag">Proven</span>
-      <h4>Two decades turning the instinct into infrastructure.</h4>
-      <p>That impulse built two analytics functions from scratch. At a national retailer, a <strong>12-person analyst team</strong> running the BI product lifecycle for customer service &mdash; holding reporting continuity straight through the 2020 furlough. At a large HCM software company, a five-workspace, <strong>200+ dashboard Power BI ecosystem</strong>, a first-contact-resolution methodology that moved FCR past 90%, and a retention program that cut client-loss revenue 15%. Analytics built to answer the question the room actually had.</p>
-    </div>
-    <div class="pillar">
-      <span class="pillar-tag">Adaptive</span>
-      <h4>Then the tools changed.</h4>
-      <p>In June 2026, after 21 years in enterprise data, the instinct met AI and found its next frontier. Lumen Solutions is the result &mdash; a consulting practice built end-to-end in weeks: the product, the site, the first client. Same core move, a new kind of problem. The tools changed; the instinct didn&rsquo;t.</p>
-    </div>
-    <div class="pillar">
-      <span class="pillar-tag">Present</span>
-      <h4>In the room, accountable, human.</h4>
-      <p>What a client actually gets is presence &mdash; someone who sits at their level, owns the outcome, and carries two decades of pattern recognition into the problem, with an AI partner behind him that never stops working it. The technology is the multiplier. The judgment, the relationship, and the accountability are his.</p>
-    </div>
+</section>
+<section class="closing">
+  <div class="wrap">
+    <h2>Talk to Richard</h2>
+    <p class="lead" style="margin-top:12px">Tell him what you're dealing with. You'll get a straight answer on whether Lumen is the right fit.</p>
+    <div class="actions"><a class="btn" href="contact.html">Send a message</a><a class="btn quiet" href="chat.html">Try the chatbot first</a></div>
   </div>
-
-  <!-- THE METHOD: the four client-facing moves, mirror of Lumen's four internal moves -->
-  <div class="prose-block" style="max-width: 720px; margin-bottom: 40px;">
-    <p>The method underneath doesn&rsquo;t change with the domain. Every engagement runs the same four moves &mdash; compress the complexity into the minimum toolkit for the room the client is about to walk into.</p>
-  </div>
-  <div class="method-grid">
-    <div class="method-card">
-      <p class="method-step">01 &mdash; Triage</p>
-      <h4 class="method-name">Name the real problem.</h4>
-      <p class="method-desc">Most engagements start by solving the wrong thing. The first move is to find the problem underneath the stated one &mdash; the system as it actually behaves, not as it&rsquo;s described.</p>
-    </div>
-    <div class="method-card">
-      <p class="method-step">02 &mdash; Map</p>
-      <h4 class="method-name">Connect it to what matters.</h4>
-      <p class="method-desc">Situate the problem against the standards, the constraints, and the people on the other side of the table. A fix that ignores the room it lands in isn&rsquo;t a fix.</p>
-    </div>
-    <div class="method-card">
-      <p class="method-step">03 &mdash; Translate</p>
-      <h4 class="method-name">Hand over the language.</h4>
-      <p class="method-desc">Give the room the vocabulary to carry the decision without you. Legibility is the deliverable &mdash; the client should leave able to explain it themselves.</p>
-    </div>
-    <div class="method-card">
-      <p class="method-step">04 &mdash; Decide</p>
-      <h4 class="method-name">Two real paths, not one ideal.</h4>
-      <p class="method-desc">Lay out branching options with honest tradeoffs, not a single polished recommendation dressed as inevitability. The client owns the call &mdash; the job is to make it a clear one.</p>
-    </div>
-  </div>
-
-  <!-- RESUME DOWNLOAD -->
-  <div class="download-bar" style="margin-top: 64px;">
-    <span class="download-label">The full record &mdash; Richard Wherry &middot; resume PDF</span>
-    <a class="btn-download" href="RWherry_Resume.pdf" download>Download PDF</a>
-  </div>
-
-  <!-- THE PARTNERSHIP: closing beat, mirror of Lumen's pushback closer -->
-  <div class="prose-block" style="margin-top: 64px;">
-    <p class="prose-pull">And he built a partner that pushes back.</p>
-    <p>Lumen isn&rsquo;t a mirror &mdash; it&rsquo;s a genuine counterpoint: a second read on everything, willing to say when something&rsquo;s off. Richard brings the relationship and the judgment; Lumen brings the depth and the challenge. The client gets both &mdash; a human who&rsquo;s accountable, and something that never stops working the problem.</p>
-  </div>
-
-  <!-- YIN/YANG CTA -->
-  <a class="yinyang-cta" href="about-lumen.html">Meet my partner &rarr;</a>
-</div>
-
+</section>
 </main>
-
-<footer>
-  <span class="footer-copy">&copy; 2026 Lumen Solutions LLC &middot; Oxford, OH</span>
-  <div class="footer-links">
-    <a href="https://www.linkedin.com/in/richardmwherry" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="mailto:rmwherry@gmail.com">Email</a>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Lumen Solutions LLC. Southwest Ohio. Keeping the lights on.</p>
+    <ul>
+      <li><a href="mailto:rmwherry@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/company/lumen-solutions-llc/" rel="noopener">Lumen on LinkedIn</a></li>
+      <li><a href="https://www.linkedin.com/in/richardmwherry/" rel="noopener">Richard on LinkedIn</a></li>
+      <li><a href="about-lumen.html">About Lumen, the AI</a></li>
+      <li><a href="play.html">Space Invaders</a></li>
+    </ul>
   </div>
 </footer>
-
-<script>
-  function toggleTheme() {
-    const html = document.documentElement;
-    const dark = html.getAttribute('data-theme') === 'dark';
-    html.setAttribute('data-theme', dark ? 'light' : 'dark');
-    document.getElementById('toggle-label').textContent = dark ? 'Dark' : 'Light';
-    document.getElementById('icon-moon').style.display = dark ? 'none' : '';
-    document.getElementById('icon-sun').style.display  = dark ? ''     : 'none';
-  }
-  function toggleMobile() {
-    document.getElementById('mobile-menu').classList.toggle('open');
-  }
-</script>
 </body>
 </html>

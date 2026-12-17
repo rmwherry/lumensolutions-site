@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chat with Lumen &mdash; Lumen Solutions LLC</title>
 <meta name="description" content="Talk to Lumen, Richard Wherry's AI. Ask about the work, the services, or what a project might look like.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="canonical" href="https://lumensolutions.co/chat.html">
@@ -15,7 +16,7 @@
 <meta property="og:url" content="https://lumensolutions.co/chat.html">
 <meta property="og:image" content="https://lumensolutions.co/images/richard-wherry.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.59.0/dist/tabler-icons.min.css">
 <style>
 
 /* ── RESET ── */
@@ -550,9 +551,9 @@ nav {
 <div class="mobile-menu" id="mobile-menu" role="navigation">
   <a href="index.html"           class="mm-item"><i class="ti ti-home"></i>Home</a>
   <a href="about-richard.html"   class="mm-item"><i class="ti ti-user"></i>About Richard</a>
-  <a href="about-lumen.html"     class="mm-item"><i class="ti ti-sparkles"></i>About Lumen</a>
+  <a href="services.html"        class="mm-item"><i class="ti ti-list-details"></i>Services</a>
+  <a href="nonprofits.html"      class="mm-item"><i class="ti ti-heart-handshake"></i>For nonprofits</a>
   <a href="chat.html"            class="mm-item mm-item--chat" aria-current="page"><i class="ti ti-message-circle"></i>Chat with Lumen</a>
-  <a href="play.html"            class="mm-item mm-item--play"><i class="ti ti-device-gamepad"></i>Space Invaders</a>
   <a href="contact.html" class="mm-item mm-item--contact"><i class="ti ti-mail"></i>Contact Us</a>
 </div>
 <main>
@@ -796,7 +797,10 @@ function toggleTheme() {
   document.getElementById('toggle-label').textContent = dark ? 'Dark' : 'Light';
   document.getElementById('icon-moon').style.display  = dark ? 'none' : '';
   document.getElementById('icon-sun').style.display   = dark ? '' : 'none';
+  try { localStorage.setItem('lumen-theme', dark ? 'light' : 'dark'); } catch (e) {}
 }
+// The rest of the site is light by default; match it unless the visitor chose dark.
+try { if (localStorage.getItem('lumen-theme') !== 'dark') toggleTheme(); } catch (e) { toggleTheme(); }
 
 function toggleMobile() {
   document.getElementById('mobile-menu').classList.toggle('open');
