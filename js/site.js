@@ -85,8 +85,8 @@
   }
 
   // ── Demo: Ask the handbook ──
-  // Sample organization and handbook are invented. Answers were generated ahead of
-  // time from the sample handbook, so the demo costs nothing to run.
+  // Sample organization and handbook are invented. The sample questions answer
+  // instantly from prepared text; a typed question goes to the live assistant.
   var HANDBOOK = [
     { q: 'How much notice do I need to give for vacation?',
       a: 'Two weeks for any time off of three days or more. Shorter absences need two working days. Enter the request in the HR system and your supervisor approves it there.',
@@ -113,21 +113,55 @@
   function initHandbook(el) {
     var limit = parseInt(el.getAttribute('data-handbook-demo'), 10) || HANDBOOK.length;
     var picks = el.querySelector('.picks'), out = el.querySelector('.answer');
+    var form = el.querySelector('.ask'), box = form && form.querySelector('input'), btn = form && form.querySelector('button');
+    var MAX = 12, busy = false;
+
+    function show(answer, section, quote) {
+      out.textContent = '';
+      var p = document.createElement('p'); p.textContent = answer; out.appendChild(p);
+      if (section) {
+        var s = document.createElement('div'); s.className = 'source';
+        var sb = document.createElement('b'); sb.textContent = 'Source: ' + section;
+        s.appendChild(sb);
+        if (quote) s.appendChild(document.createTextNode('"' + quote.replace(/^"|"$/g, '') + '"'));
+        out.appendChild(s);
+      }
+    }
+    function note(text) {
+      out.textContent = '';
+      var p = document.createElement('p'); p.className = 'empty'; p.textContent = text; out.appendChild(p);
+    }
+    function unpress() { picks.querySelectorAll('.pick').forEach(function (p) { p.setAttribute('aria-pressed', 'false'); }); }
+
     HANDBOOK.slice(0, limit).forEach(function (item) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'pick'; b.textContent = item.q;
       b.setAttribute('aria-pressed', 'false');
       b.addEventListener('click', function () {
-        picks.querySelectorAll('.pick').forEach(function (p) { p.setAttribute('aria-pressed', 'false'); });
-        b.setAttribute('aria-pressed', 'true');
-        out.textContent = '';
-        var p = document.createElement('p'); p.textContent = item.a;
-        var s = document.createElement('div'); s.className = 'source';
-        var sb = document.createElement('b'); sb.textContent = 'Source: ' + item.s;
-        s.appendChild(sb); s.appendChild(document.createTextNode(item.x));
-        out.appendChild(p); out.appendChild(s);
+        unpress(); b.setAttribute('aria-pressed', 'true');
+        show(item.a, item.s, item.x);
       });
       picks.appendChild(b);
+    });
+
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = box.value.trim();
+      if (busy || q.length < 3) return;
+      var used = 0;
+      try { used = parseInt(sessionStorage.getItem('lumen-handbook-asked'), 10) || 0; } catch (err) {}
+      if (used >= MAX) { note('That is the limit for this demo. A version built for you has no limit. The sample questions above still work.'); return; }
+      busy = true; btn.disabled = true; unpress();
+      note('Looking in the handbook…');
+      fetch('/.netlify/functions/handbook', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q }) })
+        .then(function (r) { if (!r.ok) throw new Error('bad status'); return r.json(); })
+        .then(function (d) {
+          show(d.answer || 'The demo could not answer just now.', d.section, d.quote);
+          try { sessionStorage.setItem('lumen-handbook-asked', String(used + 1)); } catch (err) {}
+        })
+        .catch(function () { note('The demo could not reach the assistant just now. The sample questions above still work.'); })
+        .then(function () { busy = false; btn.disabled = false; });
     });
   }
 
