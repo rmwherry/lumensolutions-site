@@ -41,6 +41,7 @@
 
     initDock();
     document.querySelectorAll('[data-handbook-demo]').forEach(initHandbook);
+    document.querySelectorAll('[data-lesson]').forEach(initLesson);
     var check = document.getElementById('readiness-check');
     if (check) initCheck(check);
   });
@@ -162,6 +163,44 @@
         })
         .catch(function () { note('The demo could not reach the assistant just now. The sample questions above still work.'); })
         .then(function () { busy = false; btn.disabled = false; });
+    });
+  }
+
+  // ── Course lesson: find the three mistakes ──
+  function initLesson(el) {
+    var claims = [].slice.call(el.querySelectorAll('.claim'));
+    var check = el.querySelector('[data-check]'), reset = el.querySelector('[data-reset]'), result = el.querySelector('.result');
+    var total = claims.filter(function (c) { return c.getAttribute('data-wrong') === '1'; }).length;
+    claims.forEach(function (c) {
+      c.addEventListener('click', function () {
+        c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+        result.textContent = '';
+      });
+    });
+    check.addEventListener('click', function () {
+      var picked = claims.filter(function (c) { return c.getAttribute('aria-pressed') === 'true'; });
+      if (!picked.length) { result.textContent = 'Select the sentences you would not send, then check.'; return; }
+      var hits = 0, extra = 0;
+      claims.forEach(function (c) {
+        var wrong = c.getAttribute('data-wrong') === '1', on = c.getAttribute('aria-pressed') === 'true';
+        var why = c.parentNode.querySelector('.why');
+        c.disabled = true;
+        why.className = 'why';
+        if (wrong) { c.classList.add('is-wrong'); why.classList.add(on ? 'hit' : 'miss'); why.hidden = false; if (on) hits++; }
+        else if (on) { why.classList.add('false'); why.hidden = false; extra++; }
+      });
+      var msg = 'You caught ' + hits + ' of the ' + total + ' mistakes';
+      msg += extra ? ', and flagged ' + extra + ' sentence' + (extra > 1 ? 's' : '') + ' that ' + (extra > 1 ? 'were' : 'was') + ' fine.' : '.';
+      if (hits === total && !extra) msg += ' That summary was one click from the board\u2019s inbox.';
+      result.textContent = msg;
+      check.hidden = true; reset.hidden = false;
+    });
+    reset.addEventListener('click', function () {
+      claims.forEach(function (c) {
+        c.disabled = false; c.classList.remove('is-wrong'); c.setAttribute('aria-pressed', 'false');
+        c.parentNode.querySelector('.why').hidden = true;
+      });
+      result.textContent = ''; check.hidden = false; reset.hidden = true;
     });
   }
 
