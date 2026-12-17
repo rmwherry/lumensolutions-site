@@ -454,24 +454,24 @@ async function consumeStream(res) {
           || j.choices?.[0]?.delta?.content
           || '';
         full += chunk;
-        bubble.innerHTML = md(full.replace(ROUTE_SIG, '').trim());
+        bubble.innerHTML = md(stripSig(full));
         scrollDown();
       } catch { /* partial JSON — ignore */ }
     }
   }
 
-  if (full.includes(ROUTE_SIG)) appendRouteCTA();
+  if (wantsCard(full)) appendRouteCTA();
   return full;
 }
 
 // ── RENDER HELPERS ───────────────────────────────────────
 function appendMsg(role, content) {
   const { wrapper, bubble } = buildMsgEl(role);
-  const display = content.replace(ROUTE_SIG, '').trim();
+  const display = stripSig(content);
   bubble.innerHTML = md(display);
   thread.appendChild(wrapper);
   scrollDown();
-  if (content.includes(ROUTE_SIG)) appendRouteCTA();
+  if (wantsCard(content)) appendRouteCTA();
 }
 
 function buildMsgEl(role) {
@@ -531,6 +531,10 @@ function appendRouteCTA() {
 function fallbackMsg() {
   return 'I hit a snag on my end. You can reach Richard directly at hello@lumensolutions.co — that\'s the most reliable path anyway. ' + ROUTE_SIG;
 }
+
+// The card marker only counts at the very end of a message
+function stripSig(t) { return t.split(ROUTE_SIG).join('').replace(/ {2,}/g, ' ').trim(); }
+function wantsCard(t) { return t.trim().endsWith(ROUTE_SIG); }
 
 // Minimal markdown: bold + line breaks
 function md(text) {
