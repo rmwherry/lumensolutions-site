@@ -11,7 +11,10 @@
 <meta property="og:title" content="Lumen Solutions LLC: AI, automation and analytics help for small businesses and nonprofits">
 <meta property="og:description" content="Lumen Solutions, led by Richard Wherry: AI training and rollout, automation, dashboards and project leadership for small businesses and nonprofits in Southwest Ohio.">
 <meta property="og:url" content="https://lumensolutions.co/">
-<meta property="og:image" content="https://lumensolutions.co/images/richard-wherry.jpg">
+<meta property="og:image" content="https://lumensolutions.co/images/lumen-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +29,7 @@
     <a class="mark" href="index.html" aria-label="Lumen Solutions LLC, home"><b>LUMEN</b><span>SOLUTIONS LLC</span></a>
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
     <ul class="nav-links" id="nav-links">
-      <li><a href="services.html">Services</a></li><li><a href="nonprofits.html">For nonprofits</a></li><li><a href="about-richard.html">About</a></li><li><a href="contact.html">Contact Richard</a></li><li><a href="chat.html">Contact Lumen</a></li>
+      <li><a href="services.html">Services</a></li><li><a href="nonprofits.html">For nonprofits</a></li><li><a href="about-richard.html">About</a></li><li><a href="contact.html">Contact us</a></li><li><a href="chat.html">Ask our AI assistant</a></li>
       <li><button class="theme-toggle" id="theme-toggle" type="button">Dark mode</button></li>
     </ul>
   </div>
@@ -52,7 +55,7 @@
   <div class="wrap" style="max-width:820px;margin-left:max(0px, calc((100% - var(--wrap)) / 2))">
     <div class="section-head"><h2>Where do you stand? A two-minute check.</h2><p>Five questions about how your organization handles technology and AI today. You get a result right away, and your answers stay in your browser.</p></div>
     <form class="check" id="readiness-check" novalidate>
-      <fieldset><legend>Who is accountable for technology decisions?</legend><label class="opt"><input type="radio" name="owner" value="0"> No one in particular. Whoever is closest handles it.</label><label class="opt"><input type="radio" name="owner" value="1"> Someone does it on top of their real job.</label><label class="opt"><input type="radio" name="owner" value="2"> A named person or firm owns it and reports to leadership.</label></fieldset><fieldset><legend>Could you list every technology vendor you pay, with its cost and renewal date?</legend><label class="opt"><input type="radio" name="vendors" value="0"> No. We'd have to dig through invoices.</label><label class="opt"><input type="radio" name="vendors" value="1"> Most of them, from memory.</label><label class="opt"><input type="radio" name="vendors" value="2"> Yes. It's written down and someone keeps it current.</label></fieldset><fieldset><legend>How are staff using AI tools today?</legend><label class="opt"><input type="radio" name="ai" value="0"> We don't know, or they use personal accounts.</label><label class="opt"><input type="radio" name="ai" value="1"> A few people use an approved tool, with no written policy.</label><label class="opt"><input type="radio" name="ai" value="2"> There's an approved tool, a written policy and training.</label></fieldset><fieldset><legend>How do your regular reports get made?</legend><label class="opt"><input type="radio" name="reports" value="0"> By hand, every time, usually in spreadsheets.</label><label class="opt"><input type="radio" name="reports" value="1"> Partly automated, with manual cleanup.</label><label class="opt"><input type="radio" name="reports" value="2"> They mostly build themselves.</label></fieldset><fieldset><legend>When someone leaves, how is their access removed?</legend><label class="opt"><input type="radio" name="access" value="0"> When someone remembers.</label><label class="opt"><input type="radio" name="access" value="1"> There's a habit, but nothing written down.</label><label class="opt"><input type="radio" name="access" value="2"> There's a checklist, and email uses two-step sign-in.</label></fieldset>
+      <fieldset><legend>How are staff using AI tools today?</legend><label class="opt"><input type="radio" name="ai" value="0"> We don't know, or they use personal accounts.</label><label class="opt"><input type="radio" name="ai" value="1"> A few people use an approved tool, with no written policy.</label><label class="opt"><input type="radio" name="ai" value="2"> There's an approved tool, a written policy and training.</label></fieldset><fieldset><legend>How do your regular reports get made?</legend><label class="opt"><input type="radio" name="reports" value="0"> By hand, every time, usually in spreadsheets.</label><label class="opt"><input type="radio" name="reports" value="1"> Partly automated, with manual cleanup.</label><label class="opt"><input type="radio" name="reports" value="2"> They mostly build themselves.</label></fieldset><fieldset><legend>Could you list every technology vendor you pay, with its cost and renewal date?</legend><label class="opt"><input type="radio" name="vendors" value="0"> No. We'd have to dig through invoices.</label><label class="opt"><input type="radio" name="vendors" value="1"> Most of them, from memory.</label><label class="opt"><input type="radio" name="vendors" value="2"> Yes. It's written down and someone keeps it current.</label></fieldset><fieldset><legend>When someone leaves, how is their access removed?</legend><label class="opt"><input type="radio" name="access" value="0"> When someone remembers.</label><label class="opt"><input type="radio" name="access" value="1"> There's a habit, but nothing written down.</label><label class="opt"><input type="radio" name="access" value="2"> There's a checklist, and email uses two-step sign-in.</label></fieldset><fieldset><legend>Who on your staff is accountable for technology decisions?</legend><label class="opt"><input type="radio" name="owner" value="0"> No one in particular. Whoever is closest handles it.</label><label class="opt"><input type="radio" name="owner" value="1"> Someone does it on top of their real job.</label><label class="opt"><input type="radio" name="owner" value="2"> A named person owns it and reports to leadership.</label></fieldset>
       <button class="btn" type="submit" style="margin-top:12px">Show my result</button>
     </form>
     <div class="result" id="check-result" tabindex="-1" aria-live="polite" hidden></div>
@@ -64,7 +67,7 @@
     <div class="hero-grid" style="align-items:center">
       <div>
         <h2>A good first step: the Readiness Review</h2>
-        <p style="margin-top:16px">A Readiness Review is a two-week checkup of your technology: your IT, your vendors and where AI would help. We talk with your staff, review what you have, and write it all down.</p>
+        <p style="margin-top:16px">A Readiness Review is a two-week checkup of your technology: where AI would help, where staff hours are going, and what you're paying for. We talk with your staff, review what you have, and write it all down.</p>
         <p style="margin-top:12px">The plan is yours to keep, whether or not you hire us for anything else.</p>
         <p class="small" style="margin-top:12px">The fee starts at $2,100 and depends on how many locations and systems there are to review. If you go on to a project of $5,000 or more within 60 days of your readout, the full fee comes off the price.</p>
         <div class="actions" style="margin-top:24px"><a class="btn" href="sample-readiness-review.html">Read a sample report</a><a class="btn quiet" href="services.html#first-step">How the review works</a></div>
@@ -93,16 +96,16 @@
       <li><a href="mailto:hello@lumensolutions.co">Email</a></li>
       <li><a href="https://www.linkedin.com/company/lumen-solutions-llc/" rel="noopener">Lumen on LinkedIn</a></li>
       <li><a href="https://www.linkedin.com/in/richardmwherry/" rel="noopener">Richard on LinkedIn</a></li>
-      <li><a href="chat.html">Contact Lumen</a></li>
-      <li><a href="about-lumen.html">About Lumen, the AI</a></li>
+      <li><a href="chat.html">Ask our AI assistant</a></li>
+      <li><a href="about-richard.html#ai">How we use AI</a></li>
     </ul>
   </div>
 </footer>
 <div class="dock" id="dock">
   <div class="dock-panel" id="dock-panel" role="dialog" aria-labelledby="dock-title" hidden>
-    <div class="dock-head"><h2 id="dock-title">Contact Lumen</h2><button type="button" class="dock-close" id="dock-close">Close</button></div>
-    <div class="dock-view" data-view="chat" data-title="Contact Lumen, our AI assistant" hidden><iframe title="Chat with Lumen, our AI assistant" data-src="chat.html?embed=1"></iframe></div>
-    <div class="dock-view" data-view="message" data-title="Contact Richard" hidden><form name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company-site">
+    <div class="dock-head"><h2 id="dock-title">Ask our AI assistant</h2><button type="button" class="dock-close" id="dock-close">Close</button></div>
+    <div class="dock-view" data-view="chat" data-title="Ask our AI assistant" hidden><iframe title="Chat with our AI assistant" data-src="chat.html?embed=1"></iframe></div>
+    <div class="dock-view" data-view="message" data-title="Contact us" hidden><form name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company-site">
         <input type="hidden" name="form-name" value="contact">
         <p class="hp"><label>Leave this empty <input type="text" name="company-site" tabindex="-1" autocomplete="off"></label></p>
         <p class="dock-note">A few sentences is plenty. You don't need to know what to ask for. We reply within one business day, and the first conversation is free.</p>
@@ -113,8 +116,8 @@
       </form></div>
   </div>
   <div class="dock-bar">
-    <button type="button" class="dock-btn" data-dock="chat" aria-expanded="false" aria-controls="dock-panel">Contact Lumen</button>
-    <button type="button" class="dock-btn primary" data-dock="message" aria-expanded="false" aria-controls="dock-panel">Contact Richard</button>
+    <button type="button" class="dock-btn" data-dock="chat" aria-expanded="false" aria-controls="dock-panel">Ask our AI assistant</button>
+    <button type="button" class="dock-btn primary" data-dock="message" aria-expanded="false" aria-controls="dock-panel">Contact us</button>
   </div>
 </div>
 </body>

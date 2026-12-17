@@ -326,7 +326,7 @@
 
   // ── Demo: two-minute readiness check ──
   var NOTES = {
-    owner:   'Name one person who is accountable for IT and AI decisions. Without an owner, vendors set the direction.',
+    owner:   'Name one person on your staff who is accountable for technology and AI decisions. Without an owner, vendors set the direction.',
     vendors: 'List every technology vendor with its cost, renewal date and internal owner. You may find one you no longer need.',
     ai:      'Staff are likely already using AI on their own. Pick one approved tool and write a one-page policy before client or donor data ends up somewhere it shouldn’t.',
     reports: 'Pick the one report that costs the most staff time each month and automate that first.',
@@ -336,7 +336,7 @@
     var out = document.getElementById('check-result');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var keys = ['owner', 'vendors', 'ai', 'reports', 'access'], score = 0, todo = [], missing = false;
+      var keys = ['ai', 'reports', 'vendors', 'access', 'owner'], score = 0, todo = [], missing = false;
       keys.forEach(function (k) {
         var c = form.querySelector('input[name="' + k + '"]:checked');
         if (!c) { missing = true; return; }

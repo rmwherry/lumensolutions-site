@@ -6,7 +6,7 @@
 const API       = '/api/chat';
 const ROUTE_SIG = '[ROUTE_CTA]';
 const EMAIL     = 'hello@lumensolutions.co';
-const OPENER    = "Hi, I’m Lumen, the AI assistant at Lumen Solutions. You don’t need to know what to ask. Tell me what’s going on with your technology, and I’ll help you find a first step.";
+const OPENER    = "Hi, I’m the AI assistant at Lumen Solutions. You don’t need to know what to ask. Tell me what’s going on with your technology, and I’ll help you find a first step.";
 
 // Conversation history sent to API
 let history  = [];

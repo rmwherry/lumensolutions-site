@@ -11,7 +11,17 @@
 
 [[redirects]]
   from = "/about.html"
-  to = "/about-lumen.html"
+  to = "/about-richard.html"
+  status = 301
+
+[[redirects]]
+  from = "/about-lumen.html"
+  to = "/about-richard.html#ai"
+  status = 301
+
+[[redirects]]
+  from = "/about-lumen"
+  to = "/about-richard.html#ai"
   status = 301
 
 [[redirects]]
@@ -22,12 +32,6 @@
 # Files that live in the repository but are not part of the website.
 [[redirects]]
   from = "/netlify/*"
-  to = "/404.html"
-  status = 404
-  force = true
-
-[[redirects]]
-  from = "/deploy.sh"
   to = "/404.html"
   status = 404
   force = true
