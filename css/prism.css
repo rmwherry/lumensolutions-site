@@ -1,0 +1,23 @@
+/* Prism — the game page. Dark regardless of the site theme. */
+html, body { height: 100dvh; overflow: hidden; overscroll-behavior: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+#prism { position: fixed; top: 73px; left: 0; right: 0; height: calc(100dvh - 73px); background: #04070e; overflow: hidden;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+  font-family: 'Outfit', system-ui, sans-serif; }
+#prism canvas { display: block; width: 100%; height: 100%; }
+
+.prism-top { position: absolute; top: 12px; right: calc(12px + env(safe-area-inset-right)); display: flex; gap: 8px; z-index: 2; }
+.prism-top button { font: 600 0.78rem/1 'Outfit', system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #DCE6FF;
+  background: rgba(4, 7, 14, 0.7); border: 1px solid rgba(91, 124, 255, 0.55); border-radius: 999px; padding: 0 14px; min-height: 40px; cursor: pointer; }
+.prism-top button:hover { border-color: #5B7CFF; }
+.prism-top button:focus-visible, .prism-pad button:focus-visible { outline: 2px solid #DCE6FF; outline-offset: 2px; }
+
+.prism-pad { position: absolute; bottom: calc(18px + env(safe-area-inset-bottom)); display: none; gap: 14px; z-index: 2; }
+.prism-pad.left { left: calc(16px + env(safe-area-inset-left)); }
+.prism-pad.right { right: calc(16px + env(safe-area-inset-right)); }
+#prism.touch .prism-pad { display: flex; }
+.prism-pad button { width: 66px; height: 66px; border-radius: 50%; border: 1.5px solid rgba(91, 124, 255, 0.7); background: rgba(45, 80, 200, 0.14);
+  color: #DCE6FF; display: grid; place-items: center; padding: 0; touch-action: none; cursor: pointer; }
+.prism-pad button.on { background: rgba(45, 80, 200, 0.5); border-color: #DCE6FF; }
+.prism-pad svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
