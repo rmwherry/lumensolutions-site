@@ -301,3 +301,4 @@ td { border-bottom: 1px solid var(--rule); padding: 9px 12px 9px 0; vertical-ali
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { .site-header, .site-footer, .sample-note, .closing, .dock { display: none; } .report { box-shadow: none; border: 0; padding: 0; } }
+.portrait figcaption b { color: var(--ink); font-weight: 600; }
