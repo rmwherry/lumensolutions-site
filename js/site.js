@@ -325,52 +325,73 @@
   }
 
   // ── Demo: two-minute readiness check ──
-  var NOTES = {
-    owner:   'Name one person on your staff who is accountable for technology and AI decisions. Without an owner, vendors set the direction.',
-    vendors: 'List every technology vendor with its cost, renewal date and internal owner. You may find one you no longer need.',
-    ai:      'Staff are likely already using AI on their own. Pick one approved tool and write a one-page policy before client or donor data ends up somewhere it shouldn’t.',
-    reports: 'Pick the one report that costs the most staff time each month and automate that first.',
-    access:  'Turn on two-step sign-in for email, and write down who removes access when someone leaves.'
-  };
+  // Two questions for each service. A low score in one area points to that service;
+  // low scores in two or more point to the Readiness Review.
+  var AREAS = [
+    { keys: ['ai1', 'ai2'], name: 'AI training, rollout and office hours', href: 'services.html#adopt',
+      gap: 'AI: your staff are likely using AI already, without an approved tool, a written policy or training.',
+      fix: 'We set up one approved AI assistant, write a policy your staff will read, and train everyone to use it safely.',
+      ok: 'AI: you have an approved tool and a policy in place.' },
+    { keys: ['auto1', 'auto2'], name: 'Automation, chatbots, reporting and dashboards', href: 'services.html#automate',
+      gap: 'Manual work: staff hours are going into retyping and reports that a small tool could handle.',
+      fix: 'We build a small tool that does the repeated work for you, starting with the task that costs the most time.',
+      ok: 'Manual work: your systems and reports mostly run themselves.' },
+    { keys: ['lead1', 'lead2'], name: 'Project and analytics leadership', href: 'services.html#deliver',
+      gap: 'Projects and numbers: a project needs someone to run it, or leadership needs numbers it can trust.',
+      fix: 'We run the project from kickoff to handoff, or sort out the numbers so leadership sees one trusted version.',
+      ok: 'Projects and numbers: your projects finish, and your numbers are trusted.' }
+  ];
   function initCheck(form) {
     var out = document.getElementById('check-result');
+    function add(tag, text, cls) {
+      var el = document.createElement(tag); el.textContent = text; if (cls) el.className = cls;
+      out.appendChild(el); return el;
+    }
+    function link(text, href, cls) { var a = add('a', text, cls); a.href = href; return a; }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var keys = ['ai', 'reports', 'vendors', 'access', 'owner'], score = 0, todo = [], missing = false;
-      keys.forEach(function (k) {
-        var c = form.querySelector('input[name="' + k + '"]:checked');
-        if (!c) { missing = true; return; }
-        var v = parseInt(c.value, 10); score += v;
-        if (v < 2) todo.push(NOTES[k]);
+      var missing = false, weak = [];
+      AREAS.forEach(function (area) {
+        var score = 0;
+        area.keys.forEach(function (k) {
+          var c = form.querySelector('input[name="' + k + '"]:checked');
+          if (!c) { missing = true; return; }
+          score += parseInt(c.value, 10);
+        });
+        if (score <= 2) weak.push(area);
       });
       out.hidden = false; out.textContent = '';
-      var h = document.createElement('h2'), p = document.createElement('p');
       if (missing) {
-        h.textContent = 'Answer all five questions';
-        p.textContent = 'One or more questions has no answer selected. Choose the closest option for each, then select "Show my result" again.';
-        out.appendChild(h); out.appendChild(p); out.focus(); return;
+        add('h2', 'Answer all six questions');
+        add('p', 'One or more questions has no answer selected. Choose the closest option for each, then select "Show my result" again.');
+        out.focus(); return;
       }
-      if (score >= 8) {
-        h.textContent = 'In good shape: ' + score + ' of 10';
-        p.textContent = 'The basics are in place. Your next gains are in rolling AI out properly and automating the work that still eats staff time.';
-      } else if (score >= 4) {
-        h.textContent = 'Partly there: ' + score + ' of 10';
-        p.textContent = 'Some things are handled and some are running on habit. Start with the steps below.';
+      if (weak.length === 0) {
+        add('h2', 'You’re in good shape');
+        add('p', 'The basics are covered in all three areas. If there is still one thing you want off your plate, tell us about it.');
+      } else if (weak.length === 1) {
+        add('h2', 'Your first step: ' + weak[0].name);
+        add('p', weak[0].fix);
       } else {
-        h.textContent = 'A good time to get help: ' + score + ' of 10';
-        p.textContent = 'Things work today because people make them work. None of this is hard to fix, and the first fixes are not expensive.';
+        add('h2', 'Your first step: a Readiness Review');
+        add('p', 'More than one area needs attention, so the order matters. A Readiness Review looks at all of it in about two weeks and gives you a written plan. It is a fixed fee, from $2,100.');
       }
-      out.appendChild(h); out.appendChild(p);
-      if (todo.length) {
-        var ul = document.createElement('ul');
-        todo.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
-        out.appendChild(ul);
+      var ul = document.createElement('ul');
+      AREAS.forEach(function (area) {
+        var li = document.createElement('li');
+        li.textContent = weak.indexOf(area) > -1 ? area.gap : area.ok;
+        ul.appendChild(li);
+      });
+      out.appendChild(ul);
+      var row = add('div', '', 'actions');
+      function btn(text, href, quiet) {
+        var a = document.createElement('a'); a.className = quiet ? 'btn quiet' : 'btn'; a.href = href; a.textContent = text; row.appendChild(a);
       }
-      var a = document.createElement('a'); a.className = 'btn'; a.href = 'index.html#first-step';
-      a.textContent = 'See the Readiness Review';
-      var s = document.createElement('p'); s.className = 'small'; s.style.marginTop = '14px';
-      s.textContent = 'Your answers stayed in your browser. Nothing was sent or saved.';
-      out.appendChild(a); out.appendChild(s);
+      if (weak.length === 0) btn('Contact us', 'contact.html');
+      else if (weak.length === 1) { btn('See what’s included', weak[0].href); btn('Ask us about it', 'contact.html', true); }
+      else { btn('See the Readiness Review', 'services.html#first-step'); btn('Read a sample report', 'sample-readiness-review.html', true); }
+      var s = add('p', 'Your answers stayed in your browser. Nothing was sent or saved.', 'small');
+      s.style.marginTop = '14px';
       out.focus();
     });
   }
