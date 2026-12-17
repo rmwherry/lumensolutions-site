@@ -1,6 +1,5 @@
 // "Ask the handbook" demo: answers a typed question from an invented sample handbook
 // and names the section it came from. The organization and handbook are made up.
-const https = require('https');
 
 const HANDBOOK = `MAPLE ROW FAMILY SERVICES — EMPLOYEE HANDBOOK (sample, invented)
 
@@ -88,27 +87,33 @@ ${HANDBOOK}`;
 const NOT_COVERED = { answer: "The handbook doesn't cover that. Your supervisor or Human Resources is the place to ask.", section: 'Section 1.1, About this handbook', quote: 'Questions the handbook does not answer go to your supervisor or to Human Resources.' };
 const SNAG = { answer: "The demo couldn't answer just now. Try one of the sample questions, or ask again in a moment.", section: '', quote: '' };
 
-function callAnthropic(apiKey, question) {
-  return new Promise((resolve, reject) => {
-    const body = JSON.stringify({
-      model: 'claude-haiku-4-5-20251001',
-      max_tokens: 400,
-      system: SYSTEM,
-      messages: [{ role: 'user', content: 'Employee question: ' + question }, { role: 'assistant', content: '{' }]
-    });
-    const req = https.request({
-      hostname: 'api.anthropic.com', path: '/v1/messages', method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body), 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' }
-    }, (res) => {
-      let data = '';
-      res.on('data', c => { data += c; });
-      res.on('end', () => { try { resolve({ status: res.statusCode, body: JSON.parse(data) }); } catch (e) { reject(new Error('Failed to parse response')); } });
-    });
-    req.on('error', reject);
-    req.setTimeout(25000, () => { req.destroy(new Error('Timeout')); });
-    req.write(body);
-    req.end();
+// ── Shared request handling ──
+const ALLOWED = [/^https:\/\/(www\.)?lumensolutions\.co$/, /^https:\/\/[a-z0-9-]+--quiet-cupcake-478462\.netlify\.app$/, /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/];
+const HEADERS = { 'Content-Type': 'application/json', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store' };
+const reply = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: HEADERS });
+
+// Only this site's own pages may call the function.
+function fromThisSite(req) {
+  const origin = req.headers.get('origin') || '';
+  return ALLOWED.some(re => re.test(origin));
+}
+
+async function askModel(apiKey, payload) {
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(25000)
   });
+  if (!res.ok) throw new Error('API status ' + res.status);
+  const data = await res.json();
+  return (data.content && data.content[0] && data.content[0].text) || '';
+}
+
+async function readJson(req) {
+  const raw = await req.text();
+  if (raw.length > 40000) throw new Error('Too large');
+  return JSON.parse(raw);
 }
 
 const flat = s => String(s).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
@@ -130,27 +135,34 @@ function check(obj) {
   return { answer, section, quote };
 }
 
-const json = (obj) => ({ statusCode: 200, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(obj) });
+export default async function handler(req) {
+  if (req.method !== 'POST') return new Response('Method Not Allowed', { status: 405 });
+  if (!fromThisSite(req)) return reply(SNAG, 403);
 
-exports.handler = async function (event) {
-  if (event.httpMethod !== 'POST') return { statusCode: 405, body: 'Method Not Allowed' };
   let q;
-  try { q = String(JSON.parse(event.body).question || '').replace(/\s+/g, ' ').trim(); } catch { return json(SNAG); }
-  if (q.length < 3) return json({ answer: 'Type a question an employee might ask, such as how sick leave works.', section: '', quote: '' });
+  try { q = String((await readJson(req)).question || '').replace(/\s+/g, ' ').trim(); } catch { return reply(SNAG, 400); }
+  if (q.length < 3) return reply({ answer: 'Type a question an employee might ask, such as how sick leave works.', section: '', quote: '' });
   q = q.slice(0, 300);
 
   const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) { console.error('[Handbook] ANTHROPIC_API_KEY not set'); return json(SNAG); }
+  if (!apiKey) { console.error('[Handbook] ANTHROPIC_API_KEY not set'); return reply(SNAG); }
 
   try {
-    const result = await callAnthropic(apiKey, q);
-    if (result.status !== 200) { console.error('[Handbook] API error ' + result.status); return json(SNAG); }
-    const text = '{' + (result.body.content && result.body.content[0] && result.body.content[0].text || '');
+    const text = '{' + await askModel(apiKey, {
+      model: 'claude-haiku-4-5-20251001', max_tokens: 400, system: SYSTEM,
+      messages: [{ role: 'user', content: 'Employee question: ' + q }, { role: 'assistant', content: '{' }]
+    });
     let obj;
-    try { obj = JSON.parse(text.slice(0, text.lastIndexOf('}') + 1)); } catch { return json(NOT_COVERED); }
-    return json(check(obj));
+    try { obj = JSON.parse(text.slice(0, text.lastIndexOf('}') + 1)); } catch { return reply(NOT_COVERED); }
+    return reply(check(obj));
   } catch (err) {
     console.error('[Handbook] Error:', err && err.message ? err.message : err);
-    return json(SNAG);
+    return reply(SNAG);
   }
+}
+
+export const config = {
+  path: '/api/handbook',
+  method: 'POST',
+  rateLimit: { windowLimit: 10, windowSize: 60, aggregateBy: ['ip', 'domain'] }
 };

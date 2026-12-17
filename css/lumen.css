@@ -354,6 +354,8 @@ td { border-bottom: 1px solid var(--rule); padding: 9px 12px 9px 0; vertical-ali
 .site-footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .site-footer ul { display: flex; gap: 22px; list-style: none; flex-wrap: wrap; }
 .site-footer a { color: var(--body); }
+.site-footer a.egg { color: inherit; text-decoration: none; cursor: default; }
+.site-footer a.egg:hover, .site-footer a.egg:focus-visible { cursor: pointer; color: var(--ink); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; text-decoration-color: transparent; background: linear-gradient(90deg, #e0453a, #e8a117, #2f9e5b, #2d50c8, #7b3fc4) left bottom / 100% 3px no-repeat; }
 
 /* ── Home: opening, problems, first step ── */
 .hero-grid.intro { grid-template-columns: 1fr 340px; align-items: center; }

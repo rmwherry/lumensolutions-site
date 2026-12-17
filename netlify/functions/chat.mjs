@@ -2,7 +2,6 @@
 // POST /.netlify/functions/chat
 // Uses Node built-in https — no npm dependency required.
 
-const https = require('https');
 
 const SYSTEM_PROMPT = `You are Lumen, the AI assistant at Lumen Solutions LLC. You're not a separate product or a generic assistant. You are part of the firm, assigned here to have this first conversation well.
 
@@ -115,85 +114,76 @@ function guard(text) {
   return route ? body + ' ' + ROUTE_SIG : body;
 }
 
-function callAnthropic(apiKey, messages) {
-  return new Promise((resolve, reject) => {
-    const body = JSON.stringify({
-      model: 'claude-haiku-4-5-20251001',
-      max_tokens: 512,
-      system: SYSTEM_PROMPT,
-      messages
-    });
+// ── Shared request handling ──
+const ALLOWED = [/^https:\/\/(www\.)?lumensolutions\.co$/, /^https:\/\/[a-z0-9-]+--quiet-cupcake-478462\.netlify\.app$/, /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/];
+const HEADERS = { 'Content-Type': 'application/json', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store' };
+const reply = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: HEADERS });
 
-    const options = {
-      hostname: 'api.anthropic.com',
-      path: '/v1/messages',
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Content-Length': Buffer.byteLength(body),
-        'x-api-key': apiKey,
-        'anthropic-version': '2023-06-01'
-      }
-    };
-
-    const req = https.request(options, (res) => {
-      let data = '';
-      res.on('data', chunk => { data += chunk; });
-      res.on('end', () => {
-        try {
-          resolve({ status: res.statusCode, body: JSON.parse(data) });
-        } catch (e) {
-          reject(new Error('Failed to parse response'));
-        }
-      });
-    });
-
-    req.on('error', reject);
-    req.setTimeout(25000, () => { req.destroy(new Error('Timeout')); });
-    req.write(body);
-    req.end();
-  });
+// Only this site's own pages may call the function.
+function fromThisSite(req) {
+  const origin = req.headers.get('origin') || '';
+  return ALLOWED.some(re => re.test(origin));
 }
 
-exports.handler = async function (event) {
-  if (event.httpMethod !== 'POST') {
-    return { statusCode: 405, body: 'Method Not Allowed' };
-  }
+async function askModel(apiKey, payload) {
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(25000)
+  });
+  if (!res.ok) throw new Error('API status ' + res.status);
+  const data = await res.json();
+  return (data.content && data.content[0] && data.content[0].text) || '';
+}
+
+async function readJson(req) {
+  const raw = await req.text();
+  if (raw.length > 40000) throw new Error('Too large');
+  return JSON.parse(raw);
+}
+
+const SNAG = "I hit a snag on my end. You can reach us at hello@lumensolutions.co. [ROUTE_CTA]";
+const LONG = "We have covered a lot of ground. A direct conversation with us is the right next step. [ROUTE_CTA]";
+const MAX_MESSAGES = 30, MAX_CHARS = 1200, MAX_TOTAL = 12000;
+
+export default async function handler(req) {
+  if (req.method !== 'POST') return new Response('Method Not Allowed', { status: 405 });
+  if (!fromThisSite(req)) return reply({ content: 'This assistant only answers from the Lumen Solutions website.' }, 403);
 
   let body;
-  try { body = JSON.parse(event.body); }
-  catch { return { statusCode: 400, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: "I hit a snag on my end. You can reach Richard directly at hello@lumensolutions.co." }) }; }
+  try { body = await readJson(req); } catch { return reply({ content: SNAG }, 400); }
+  const messages = body && body.messages;
+  if (!Array.isArray(messages) || messages.length === 0) return reply({ content: SNAG }, 400);
+  if (messages.length > MAX_MESSAGES) return reply({ content: LONG });
 
-  const { messages } = body;
-  if (!messages || !Array.isArray(messages) || messages.length === 0) {
-    return { statusCode: 400, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: "I hit a snag on my end." }) };
+  // Keep only well-formed turns, cap their size, and merge so roles strictly alternate.
+  const turns = [];
+  for (const m of messages) {
+    if (!m || (m.role !== 'user' && m.role !== 'assistant') || typeof m.content !== 'string' || !m.content.trim()) continue;
+    const text = m.content.slice(0, MAX_CHARS);
+    const last = turns[turns.length - 1];
+    if (last && last.role === m.role) last.content = (last.content + '\n' + text).slice(0, MAX_CHARS * 2);
+    else turns.push({ role: m.role, content: text });
   }
-  if (messages.length > 40) {
-    return { statusCode: 200, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: "We have covered a lot of ground. A direct conversation with Richard is the right next step. [ROUTE_CTA]" }) };
-  }
-
-  const sanitized = messages
-    .filter(m => m && (m.role === 'user' || m.role === 'assistant') && m.content)
-    .map(m => ({ role: m.role, content: String(m.content).slice(0, 2000) }));
+  if (!turns.length || turns[turns.length - 1].role !== 'user') return reply({ content: SNAG }, 400);
+  if (turns.reduce((n, t) => n + t.content.length, 0) > MAX_TOTAL) return reply({ content: LONG });
+  if (turns[0].role === 'assistant') turns.unshift({ role: 'user', content: '(The visitor opened the chat.)' });
 
   const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) {
-    console.error('[LumenChat] ANTHROPIC_API_KEY not set');
-    return { statusCode: 200, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: "I hit a snag on my end. You can reach Richard directly at hello@lumensolutions.co. [ROUTE_CTA]" }) };
-  }
+  if (!apiKey) { console.error('[LumenChat] ANTHROPIC_API_KEY not set'); return reply({ content: SNAG }); }
 
   try {
-    const result = await callAnthropic(apiKey, sanitized);
-    if (result.status !== 200) {
-      console.error('[LumenChat] API error ' + result.status + ':', JSON.stringify(result.body));
-      return { statusCode: 200, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: "I hit a snag on my end. You can reach Richard at hello@lumensolutions.co. [ROUTE_CTA]" }) };
-    }
-    const content = result.body && result.body.content && result.body.content[0] && result.body.content[0].text
-      ? result.body.content[0].text
-      : "I hit a snag on my end. You can reach Richard at hello@lumensolutions.co. [ROUTE_CTA]";
-    return { statusCode: 200, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: guard(content) }) };
+    const text = await askModel(apiKey, { model: 'claude-haiku-4-5-20251001', max_tokens: 512, system: SYSTEM_PROMPT, messages: turns });
+    return reply({ content: text ? guard(text) : SNAG });
   } catch (err) {
     console.error('[LumenChat] Error:', err && err.message ? err.message : err);
-    return { statusCode: 200, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: "I hit a snag on my end. You can reach Richard at hello@lumensolutions.co. [ROUTE_CTA]" }) };
+    return reply({ content: SNAG });
   }
+}
+
+export const config = {
+  path: '/api/chat',
+  method: 'POST',
+  rateLimit: { windowLimit: 20, windowSize: 60, aggregateBy: ['ip', 'domain'] }
 };

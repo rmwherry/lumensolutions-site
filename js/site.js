@@ -173,7 +173,7 @@
       if (used >= MAX) { note('That is the limit for this demo. A version built for you has no limit. The sample questions above still work.'); return; }
       busy = true; btn.disabled = true; unpress();
       note('Looking in the handbook…');
-      fetch('/.netlify/functions/handbook', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q }) })
+      fetch('/api/handbook', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q }) })
         .then(function (r) { if (!r.ok) throw new Error('bad status'); return r.json(); })
         .then(function (d) {
           show(d.answer || 'The demo could not answer just now.', d.section, d.quote);
