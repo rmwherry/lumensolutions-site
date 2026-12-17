@@ -42,6 +42,7 @@
     initDock();
     document.querySelectorAll('[data-handbook-demo]').forEach(initHandbook);
     document.querySelectorAll('[data-lesson]').forEach(initLesson);
+    document.querySelectorAll('[data-sorter]').forEach(initSorter);
     var check = document.getElementById('readiness-check');
     if (check) initCheck(check);
   });
@@ -164,6 +165,108 @@
         .catch(function () { note('The demo could not reach the assistant just now. The sample questions above still work.'); })
         .then(function () { busy = false; btn.disabled = false; });
     });
+  }
+
+  // ── Demo: the inbox sorter ──
+  // Invented inbox. Plain word matching, all in the browser. Nothing is sent anywhere.
+  var SORT_RULES = [
+    { id: 'bills', name: 'Bills', words: 'invoice, payment due, past due',
+      plan: 'Move to the Bills folder and draft a forward to Finance.', done: 'Moved to Bills. Forward to Finance saved as a draft.',
+      draft: 'To Finance: "Forwarding this bill for payment. Please confirm when it is scheduled."' },
+    { id: 'deadlines', name: 'Deadlines', words: 'report due, deadline, due by',
+      plan: 'Flag as urgent and add the date to the deadline list.', done: 'Flagged. Date added to the deadline list.' },
+    { id: 'optout', name: 'Mailing list requests', words: 'remove me, unsubscribe, stop emailing',
+      plan: 'Draft a reply to the sender and a note to Development, who make the change.', done: 'Two drafts saved: a reply to the sender and a note to Development.',
+      draft: 'To the sender: "Thank you for letting us know. We have passed your request to our Development office, and they will confirm when it is done."' },
+    { id: 'volunteers', name: 'Volunteer offers', words: 'volunteer, sign up',
+      plan: 'Draft the standard welcome reply with the volunteer form.', done: 'Welcome reply saved as a draft.',
+      draft: 'To the sender: "Thank you for offering to help. The volunteer form is attached, and our coordinator will be in touch within the week."' },
+    { id: 'suspicious', name: 'Suspicious', words: 'verify your account, password, gift card',
+      plan: 'Warn you. Propose nothing else.', done: 'Marked as suspicious. Left unopened in the inbox.' }
+  ];
+  var SORT_MAIL = [
+    { from: 'Northside Print Shop', subj: 'Invoice 2291 for the spring mailers', body: 'Attached is invoice 2291 for $684. Payment due April 15.' },
+    { from: 'Tri-County Family Foundation', subj: 'Reminder: annual report due March 31', body: 'Your grant report is due March 31. Please upload it through the portal.' },
+    { from: 'Pat Hollis', subj: 'Mailing list', body: 'Please remove me from your mailing list. We have moved out of state.' },
+    { from: 'Jordan Reyes', subj: 'Helping at the spring fundraiser', body: 'I would like to volunteer on May 16. How do I sign up?' },
+    { from: 'IT Support Desk', subj: 'Action required today', body: 'Your mailbox is full. Verify your account password within 24 hours to avoid losing email.' },
+    { from: 'Ellen Park, Board Chair', subj: 'Caterer invoice and the grant deadline', body: 'Can we talk through the caterer invoice before the deadline? Call me when you can.', guard: true },
+    { from: 'County Community Fund', subj: 'Application fee', body: 'An invoice for the $50 application fee is attached. The application deadline is Friday.' },
+    { from: 'Dana Whitfield', subj: 'Thursday', body: 'Are we still on for lunch Thursday? I can book the table.' }
+  ];
+  function initSorter(el) {
+    var rulesBox = el.querySelector('.rules'), list = el.querySelector('.mail'), tally = el.querySelector('.tally');
+    var run = el.querySelector('[data-run]'), reset = el.querySelector('[data-reset]');
+    var START = tally.textContent, counts;
+
+    SORT_RULES.forEach(function (r) {
+      var d = document.createElement('div'); d.className = 'rule';
+      var l = document.createElement('label'); l.textContent = r.name + ': ' + r.plan; l.setAttribute('for', 'rule-' + r.id);
+      var i = document.createElement('input'); i.type = 'text'; i.id = 'rule-' + r.id; i.value = r.words; i.maxLength = 120; i.autocomplete = 'off';
+      d.appendChild(l); d.appendChild(i); rulesBox.appendChild(d); r.input = i;
+    });
+
+    function esc(t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+    function words(r) { return r.input.value.split(',').map(function (w) { return w.trim().toLowerCase(); }).filter(function (w) { return w.length > 1; }); }
+    function fill(node, text, terms) {   // text with matched words highlighted, built without innerHTML
+      node.textContent = '';
+      if (!terms.length) { node.textContent = text; return; }
+      var re = new RegExp('(' + terms.map(esc).join('|') + ')', 'gi'), last = 0, m;
+      while ((m = re.exec(text))) {
+        if (m.index > last) node.appendChild(document.createTextNode(text.slice(last, m.index)));
+        var k = document.createElement('mark'); k.textContent = m[0]; node.appendChild(k);
+        last = m.index + m[0].length; if (!m[0].length) re.lastIndex++;
+      }
+      node.appendChild(document.createTextNode(text.slice(last)));
+    }
+    function el2(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+    function report() {
+      tally.textContent = counts.waiting ? counts.waiting + ' proposal' + (counts.waiting > 1 ? 's' : '') + ' waiting for you. ' + counts.left + ' left alone.'
+        : counts.approved + ' approved, ' + counts.skipped + ' skipped, ' + counts.left + ' left alone. Emails sent: 0. Emails deleted: 0.';
+    }
+    function draw(sorted) {
+      list.textContent = '';
+      counts = { waiting: 0, approved: 0, skipped: 0, left: 0 };
+      SORT_MAIL.forEach(function (m) {
+        var li = el2('li'), text = (m.subj + ' ' + m.body).toLowerCase(), hits = [], terms = [];
+        if (sorted) SORT_RULES.forEach(function (r) {
+          var w = words(r).filter(function (x) { return text.indexOf(x) !== -1; });
+          if (w.length) { hits.push(r); terms = terms.concat(w); }
+        });
+        li.appendChild(el2('div', 'from', m.from));
+        var sj = el2('div', 'subj'), bd = el2('div', 'body');
+        fill(sj, m.subj, terms); fill(bd, m.body, terms);
+        li.appendChild(sj); li.appendChild(bd);
+        if (sorted) {
+          var plan = el2('div', 'plan'), act = null, label, note;
+          var sus = hits.filter(function (r) { return r.id === 'suspicious'; })[0];
+          if (m.guard) { label = 'Protected sender. '; note = 'Left in the inbox, untouched, whatever words it contains.'; li.className = 'is-alone'; counts.left++; }
+          else if (sus) { label = 'Suspicious. '; note = 'Do not click its links. The sorter proposes nothing else for this one.'; act = sus; }
+          else if (hits.length > 1) { label = 'Two rules match (' + hits.map(function (r) { return r.name; }).join(' and ') + '). '; note = 'The sorter will not choose. Left in the inbox for you to decide.'; li.className = 'is-alone'; counts.left++; }
+          else if (hits.length === 1) { label = hits[0].name + '. '; note = hits[0].plan; act = hits[0]; }
+          else { label = 'No rule matches. '; note = 'Left alone.'; li.className = 'is-alone'; counts.left++; }
+          plan.appendChild(el2('b', null, label)); plan.appendChild(document.createTextNode(note));
+          if (act) {
+            counts.waiting++;
+            if (act.draft) plan.appendChild(el2('div', 'draft', 'Draft, not sent. ' + act.draft));
+            var row = el2('div', 'row'), ok = el2('button', null, act.id === 'suspicious' ? 'Mark it' : 'Approve'), no = el2('button', 'skip', 'Skip');
+            ok.type = no.type = 'button';
+            ok.addEventListener('click', function () { row.remove(); plan.appendChild(el2('div', 'done', act.done)); counts.waiting--; counts.approved++; report(); });
+            no.addEventListener('click', function () { row.remove(); plan.appendChild(el2('div', 'done', 'Skipped. Nothing changed.')); li.className = 'is-skipped'; counts.waiting--; counts.skipped++; report(); });
+            row.appendChild(ok); row.appendChild(no); plan.appendChild(row);
+          }
+          li.appendChild(plan);
+        }
+        list.appendChild(li);
+      });
+      if (sorted) report(); else tally.textContent = START;
+    }
+    run.addEventListener('click', function () { draw(true); run.textContent = 'Run it again'; reset.hidden = false; });
+    reset.addEventListener('click', function () {
+      SORT_RULES.forEach(function (r) { r.input.value = r.words; });
+      draw(false); run.textContent = 'Run the sorter'; reset.hidden = true;
+    });
+    draw(false);
   }
 
   // ── Course lesson: find the three mistakes ──

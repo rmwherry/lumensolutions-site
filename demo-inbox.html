@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: the inbox sorter. Lumen Solutions LLC</title>
+<meta name="description" content="A working demo of a small email automation: it watches a shared inbox for the words you choose, proposes one action per email and waits for approval. Sample data.">
+<link rel="canonical" href="https://lumensolutions.co/demo-inbox.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lumen Solutions LLC">
+<meta property="og:title" content="Demo: the inbox sorter. Lumen Solutions LLC">
+<meta property="og:description" content="A working demo of a small email automation: it watches a shared inbox for the words you choose, proposes one action per email and waits for approval. Sample data.">
+<meta property="og:url" content="https://lumensolutions.co/demo-inbox.html">
+<meta property="og:image" content="https://lumensolutions.co/images/richard-wherry.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lumen.css">
+<script src="js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="mark" href="index.html" aria-label="Lumen Solutions LLC, home"><b>LUMEN</b><span>SOLUTIONS LLC</span></a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="services.html">Services</a></li><li><a href="nonprofits.html">For nonprofits</a></li><li><a href="about-richard.html">About</a></li><li><a href="contact.html">Contact Richard</a></li><li><a href="chat.html">Contact Lumen</a></li>
+      <li><button class="theme-toggle" id="theme-toggle" type="button">Dark mode</button></li>
+    </ul>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <h1>The inbox sorter</h1>
+    <p class="lead">Someone in every office reads the shared inbox and decides what each email needs. This small automation does the first pass. It looks for the words you choose, proposes one action for each email, and does nothing until a person approves.</p>
+  </div>
+</section>
+<section style="padding-top:0;border-top:0">
+  <div class="wrap">
+    <div class="sorter" data-sorter>
+      <div class="sorter-side">
+        <div class="demo">
+          <div class="demo-bar"><b>The rules</b><span>Edit the words</span></div>
+          <div class="demo-body">
+            <p>Each rule is a list of words and one action. Change the words, separated by commas, and run it again.</p>
+            <div class="rules"></div>
+            <div class="actions" style="margin-top:16px"><button type="button" class="btn" data-run>Run the sorter</button><button type="button" class="btn quiet" data-reset hidden>Start over</button></div>
+          </div>
+        </div>
+        <div class="leash">
+          <h3>What it cannot do</h3>
+          <ul>
+            <li><strong>Send an email.</strong> Replies and forwards are saved as drafts for a person to send.</li>
+            <li><strong>Delete anything.</strong> It moves and flags. Nothing is removed.</li>
+            <li><strong>Act on its own.</strong> Every action waits for your approval.</li>
+            <li><strong>Guess.</strong> If no rule matches, it leaves the email alone. If two rules match, it asks you.</li>
+            <li><strong>Touch protected mail.</strong> Email from the board chair stays where it is.</li>
+            <li><strong>Trust a suspicious email.</strong> It warns you and proposes nothing else.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="demo sorter-inbox">
+        <div class="demo-bar"><b>Shared inbox</b><span>Demo, sample data</span></div>
+        <div class="demo-body">
+          <p class="tally" aria-live="polite">Eight emails are waiting. Run the sorter to see what it proposes.</p>
+          <ol class="mail"></ol>
+        </div>
+        <div class="demo-foot"><span>Built by Lumen. Sample data.</span><span>Runs in your browser. Nothing is sent or saved.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>What to notice</h2>
+    <ul style="margin:14px 0 0 1.1em;max-width:70ch">
+      <li><strong>It shows its reason.</strong> The word that triggered each proposal is highlighted, so a wrong match is easy to see.</li>
+      <li style="margin-top:10px"><strong>It stops when it's unsure.</strong> One email matches two rules. The sorter doesn't pick; it asks.</li>
+      <li style="margin-top:10px"><strong>Simple rules make mistakes you can see.</strong> Add the word "lunch" to a rule and run it again. A rule this plain is easy to correct, which is the reason to start with one.</li>
+      <li style="margin-top:10px"><strong>The limits are part of the design.</strong> We agree with you on what an automation may never do before we build what it does.</li>
+    </ul>
+    <h3 style="margin-top:32px">About this demo</h3>
+    <p style="margin-top:8px;max-width:70ch">Maple Row Family Services, its inbox and every sender are invented. The demo matches words exactly as you type them and runs entirely in your browser. A version built for you connects to your real mailbox with the same limits, can use an AI assistant to read for meaning as well as words, and keeps a log of everything it proposed and who approved it.</p>
+    <div class="actions" style="margin-top:24px"><a class="btn" href="services.html#automate">See how automation works</a><a class="btn quiet" href="contact.html" data-dock="message">Tell us about your task</a></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Lumen Solutions LLC. Southwest Ohio. Keeping the lights on.</p>
+    <ul>
+      <li><a href="mailto:hello@lumensolutions.co">Email</a></li>
+      <li><a href="https://www.linkedin.com/company/lumen-solutions-llc/" rel="noopener">Lumen on LinkedIn</a></li>
+      <li><a href="https://www.linkedin.com/in/richardmwherry/" rel="noopener">Richard on LinkedIn</a></li>
+      <li><a href="chat.html">Contact Lumen</a></li>
+      <li><a href="about-lumen.html">About Lumen, the AI</a></li>
+      <li><a href="play.html">Prism</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="dock" id="dock">
+  <div class="dock-panel" id="dock-panel" role="dialog" aria-labelledby="dock-title" hidden>
+    <div class="dock-head"><h2 id="dock-title">Contact Lumen</h2><button type="button" class="dock-close" id="dock-close">Close</button></div>
+    <div class="dock-view" data-view="chat" data-title="Contact Lumen, our AI assistant" hidden><iframe title="Chat with Lumen, our AI assistant" data-src="chat.html?embed=1"></iframe></div>
+    <div class="dock-view" data-view="message" data-title="Contact Richard" hidden><form name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company-site">
+        <input type="hidden" name="form-name" value="contact">
+        <p class="hp"><label>Leave this empty <input type="text" name="company-site" tabindex="-1" autocomplete="off"></label></p>
+        <p class="dock-note">A few sentences is plenty. You don't need to know what to ask for. We reply within one business day, and the first conversation is free.</p>
+        <div class="field"><label for="dock-name">Your name</label><input id="dock-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="dock-email">Email</label><input id="dock-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="dock-msg">What's going on?</label><textarea id="dock-msg" name="message" required></textarea></div>
+        <button class="btn" type="submit">Send message</button>
+      </form></div>
+  </div>
+  <div class="dock-bar">
+    <button type="button" class="dock-btn" data-dock="chat" aria-expanded="false" aria-controls="dock-panel">Contact Lumen</button>
+    <button type="button" class="dock-btn primary" data-dock="message" aria-expanded="false" aria-controls="dock-panel">Contact Richard</button>
+  </div>
+</div>
+</body>
+</html>

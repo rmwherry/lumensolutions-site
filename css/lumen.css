@@ -145,7 +145,9 @@ main > section.hero { padding: 64px 0 72px; }
 .service .soon { display: inline-block; margin-top: 12px; font-size: 0.95rem; color: var(--muted); }
 
 /* ── Demo shelf ── */
-.shelf { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.shelf { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+.shelf a { grid-column: span 2; }
+.shelf a:nth-child(n+4) { grid-column: span 3; }
 .shelf a { display: flex; flex-direction: column; gap: 8px; text-decoration: none; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius); padding: 24px; color: var(--body); }
 .shelf a:hover { border-color: var(--blue); box-shadow: var(--shadow); }
 .shelf h3 { color: var(--ink); }
@@ -198,6 +200,34 @@ textarea { min-height: 140px; resize: vertical; }
 .result li { margin-top: 8px; max-width: 64ch; }
 
 /* ── Sample report ── */
+/* Inbox sorter demo */
+.sorter { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 24px; align-items: start; }
+.sorter [hidden] { display: none; }
+.rules { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.rule label { display: block; font-size: 0.95rem; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.rule input { width: 100%; font: inherit; font-size: 0.95rem; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 8px 12px; }
+.rule input:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.leash { margin-top: 20px; border: 1px solid var(--ink); border-radius: var(--radius); padding: 20px 24px; }
+.leash ul { list-style: none; margin-top: 10px; }
+.leash li { font-size: 0.97rem; padding: 8px 0; border-top: 1px solid var(--rule); }
+.leash li strong { color: var(--ink); }
+.tally { font-weight: 600; color: var(--ink); }
+.mail { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.mail > li { border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; background: var(--paper); }
+.mail .from { font-size: 0.88rem; color: var(--muted); }
+.mail .subj { font-weight: 600; color: var(--ink); line-height: 1.35; }
+.mail .body { font-size: 0.95rem; margin-top: 2px; }
+.mail mark { background: var(--tint); color: var(--ink); box-shadow: inset 0 -2px 0 var(--blue); padding: 0 2px; border-radius: 2px; }
+.mail .plan { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 0.95rem; }
+.mail .plan b { color: var(--ink); font-weight: 600; }
+.mail .plan .draft { margin-top: 8px; padding: 8px 12px; border-left: 3px solid var(--blue); background: var(--tint); border-radius: 0 6px 6px 0; font-size: 0.9rem; }
+.mail .plan .row { display: flex; gap: 8px; margin-top: 10px; }
+.mail .plan .row button { font: inherit; font-size: 0.9rem; font-weight: 600; border-radius: 8px; padding: 6px 14px; cursor: pointer; border: 1px solid var(--blue); background: var(--blue); color: var(--on-blue); }
+.mail .plan .row button.skip { background: transparent; color: var(--blue); }
+.mail .done { margin-top: 8px; font-weight: 600; color: var(--ink); }
+.mail li.is-alone .plan, .mail li.is-skipped .plan { color: var(--muted); }
+@media (max-width: 860px) { .sorter { grid-template-columns: 1fr; } }
+
 /* Course page */
 .outcomes { list-style: none; margin-top: 20px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 40px; max-width: 900px; }
 .outcomes li { border-top: 1px solid var(--rule); padding-top: 12px; font-size: 1.05rem; color: var(--ink); }
@@ -319,6 +349,7 @@ td { border-bottom: 1px solid var(--rule); padding: 9px 12px 9px 0; vertical-ali
   .service { grid-template-columns: 1fr; gap: 10px; }
   .service .price { text-align: left; }
   .shelf { grid-template-columns: 1fr; }
+  .shelf a, .shelf a:nth-child(n+4) { grid-column: auto; }
   .steps { grid-template-columns: 1fr 1fr; }
   .report { padding: 32px 24px; }
   .menu-btn { display: block; }
