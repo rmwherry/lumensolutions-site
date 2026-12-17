@@ -43,6 +43,23 @@
     document.querySelectorAll('[data-handbook-demo]').forEach(initHandbook);
     document.querySelectorAll('[data-lesson]').forEach(initLesson);
     document.querySelectorAll('[data-sorter]').forEach(initSorter);
+    document.querySelectorAll('[data-tabs]').forEach(function (el) {
+      var tabs = [].slice.call(el.querySelectorAll('[role="tab"]'));
+      function pick(t, focus) {
+        tabs.forEach(function (x) {
+          var on = x === t;
+          x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1;
+          document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+        });
+        if (focus) t.focus();
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { pick(t); });
+        t.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') pick(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true);
+        });
+      });
+    });
     var check = document.getElementById('readiness-check');
     if (check) initCheck(check);
   });

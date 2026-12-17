@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample dashboards: Lumen Solutions LLC</title>
+<meta name="description" content="Two sample dashboards for an invented nonprofit: donations for the year so far, and how quickly requests for help are answered.">
+<link rel="canonical" href="https://lumensolutions.co/sample-dashboards.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lumen Solutions LLC">
+<meta property="og:title" content="Sample dashboards: Lumen Solutions LLC">
+<meta property="og:description" content="Two sample dashboards for an invented nonprofit: donations for the year so far, and how quickly requests for help are answered.">
+<meta property="og:url" content="https://lumensolutions.co/sample-dashboards.html">
+<meta property="og:image" content="https://lumensolutions.co/images/richard-wherry.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lumen.css">
+<script src="js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="mark" href="index.html" aria-label="Lumen Solutions LLC, home"><b>LUMEN</b><span>SOLUTIONS LLC</span></a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="services.html">Services</a></li><li><a href="nonprofits.html">For nonprofits</a></li><li><a href="about-richard.html">About</a></li><li><a href="contact.html">Contact Richard</a></li><li><a href="chat.html">Contact Lumen</a></li>
+      <li><button class="theme-toggle" id="theme-toggle" type="button">Dark mode</button></li>
+    </ul>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <h1>Sample dashboards</h1>
+    <p class="lead">Two dashboards of the kind we build, for the same sample nonprofit as our other demos. Each one opens with the sentence a director would say out loud, then shows the numbers behind it.</p>
+  </div>
+</section>
+<section style="padding-top:0;border-top:0">
+  <div class="wrap">
+    <p class="sample-note"><strong>Sample.</strong> Maple Row Family Services is an invented organization, and every figure below is made up for illustration.</p>
+    <div class="dash-tabs" data-tabs>
+      <div class="tablist" role="tablist" aria-label="Sample dashboards">
+        <button type="button" role="tab" id="tab-giving" aria-controls="dash-giving" aria-selected="true">Donations</button>
+        <button type="button" role="tab" id="tab-service" aria-controls="dash-service" aria-selected="false" tabindex="-1">Service levels</button>
+      </div>
+
+      <article class="dash" id="dash-giving" role="tabpanel" aria-labelledby="tab-giving">
+        <header><div><h2>Donations</h2><p>Maple Row Family Services. Fiscal year to date, July through February.</p></div><span class="stamp">Updated nightly from the donor system</span></header>
+        <p class="headline">Giving is at $412,600, which is 69% of the $600,000 goal with four months left. Events are behind last year. Monthly givers are up by nearly a third.</p>
+        <dl class="kpis"><div><dt>Raised this year</dt><dd>$412,600</dd><p>Goal: $600,000</p></div><div><dt>Gifts received</dt><dd>1,186</dd><p>Average gift: $348</p></div><div><dt>Donors</dt><dd>842</dd><p>61% also gave last year</p></div><div><dt>Monthly givers</dt><dd>97</dd><p>Up from 74 a year ago</p></div></dl>
+        <div class="dash-grid">
+          <div><h3>Gifts by month</h3><p class="unit">Thousands of dollars</p><ol class="bars" aria-label="Gifts by month, in thousands of dollars"><li><span class="v">31</span><span class="bar" style="height:32.1%"></span><span class="m">Jul</span></li><li><span class="v">28</span><span class="bar" style="height:29.2%"></span><span class="m">Aug</span></li><li><span class="v">40</span><span class="bar" style="height:40.9%"></span><span class="m">Sep</span></li><li><span class="v">44</span><span class="bar" style="height:45.3%"></span><span class="m">Oct</span></li><li><span class="v">59</span><span class="bar" style="height:60.2%"></span><span class="m">Nov</span></li><li><span class="v">97</span><span class="bar" style="height:100.0%"></span><span class="m">Dec</span></li><li><span class="v">62</span><span class="bar" style="height:63.6%"></span><span class="m">Jan</span></li><li><span class="v">51</span><span class="bar" style="height:52.7%"></span><span class="m">Feb</span></li></ol></div>
+          <div><h3>Where it came from</h3>
+            <table><thead><tr><th scope="col">Source</th><th scope="col" class="n">Raised</th><th scope="col"><span class="sr">Share, as a bar</span></th><th scope="col" class="n">Share</th><th scope="col" class="n">vs last year</th></tr></thead><tbody><tr><th scope="row">Individuals</th><td class="n">$148,300</td><td class="meter"><span style="width:100%"></span></td><td class="n">36%</td><td class="n">+9%</td></tr><tr><th scope="row">Foundations</th><td class="n">$131,000</td><td class="meter"><span style="width:88%"></span></td><td class="n">32%</td><td class="n">+4%</td></tr><tr><th scope="row">Events</th><td class="n">$62,400</td><td class="meter"><span style="width:42%"></span></td><td class="n">15%</td><td class="n">-12%</td></tr><tr><th scope="row">Corporate</th><td class="n">$41,500</td><td class="meter"><span style="width:28%"></span></td><td class="n">10%</td><td class="n">+2%</td></tr><tr><th scope="row">Monthly givers</th><td class="n">$29,400</td><td class="meter"><span style="width:20%"></span></td><td class="n">7%</td><td class="n">+31%</td></tr></tbody></table>
+          </div>
+        </div>
+        <p class="watch"><b>Worth a look.</b> Event income is down 12% with the spring fundraiser still to come. December brought in $97,300, nearly a quarter of the year so far.</p>
+      </article>
+
+      <article class="dash" id="dash-service" role="tabpanel" aria-labelledby="tab-service" hidden>
+        <header><div><h2>Service levels</h2><p>Maple Row Family Services. Fiscal year to date, July through February.</p></div><span class="stamp">Updated nightly from the client records system</span></header>
+        <p class="headline">88% of requests for help were answered within two business days, just under the 90% target. Housing help is the slowest: 79% within two days, and a 9.7-day wait for a first appointment.</p>
+        <dl class="kpis"><div><dt>Requests for help</dt><dd>1,326</dd><p>166 a month on average</p></div><div><dt>Answered within two days</dt><dd>88%</dd><p>Target: 90%</p></div><div><dt>Wait for first appointment</dt><dd>6.2 days</dd><p>Target: 5 days</p></div><div><dt>Appointments kept</dt><dd>91%</dd><p>Up from 87% a year ago</p></div></dl>
+        <div class="dash-grid">
+          <div><h3>Requests by month</h3><p class="unit">New requests for help</p><ol class="bars" aria-label="New requests for help by month"><li><span class="v">148</span><span class="bar" style="height:78.7%"></span><span class="m">Jul</span></li><li><span class="v">156</span><span class="bar" style="height:83.0%"></span><span class="m">Aug</span></li><li><span class="v">171</span><span class="bar" style="height:91.0%"></span><span class="m">Sep</span></li><li><span class="v">163</span><span class="bar" style="height:86.7%"></span><span class="m">Oct</span></li><li><span class="v">182</span><span class="bar" style="height:96.8%"></span><span class="m">Nov</span></li><li><span class="v">139</span><span class="bar" style="height:73.9%"></span><span class="m">Dec</span></li><li><span class="v">188</span><span class="bar" style="height:100.0%"></span><span class="m">Jan</span></li><li><span class="v">179</span><span class="bar" style="height:95.2%"></span><span class="m">Feb</span></li></ol></div>
+          <div><h3>By program</h3>
+            <table><thead><tr><th scope="col">Program</th><th scope="col" class="n">Requests</th><th scope="col"><span class="sr">Answered within two days, as a bar</span></th><th scope="col" class="n">Within 2 days</th><th scope="col" class="n">Wait</th></tr></thead><tbody><tr><th scope="row">Family counseling</th><td class="n">402</td><td class="meter"><span style="width:84%"></span></td><td class="n">84%</td><td class="n">8.1 days</td></tr><tr><th scope="row">Food assistance</th><td class="n">371</td><td class="meter"><span style="width:95%"></span></td><td class="n">95%</td><td class="n">2.4 days</td></tr><tr><th scope="row">Youth mentoring</th><td class="n">214</td><td class="meter"><span style="width:88%"></span></td><td class="n">88%</td><td class="n">6.9 days</td></tr><tr><th scope="row">Housing help</th><td class="n">198</td><td class="meter"><span style="width:79%"></span></td><td class="n">79%</td><td class="n">9.7 days</td></tr><tr><th scope="row">Job readiness</th><td class="n">141</td><td class="meter"><span style="width:90%"></span></td><td class="n">90%</td><td class="n">5.2 days</td></tr></tbody></table>
+          </div>
+        </div>
+        <p class="watch"><b>Worth a look.</b> Housing help and family counseling are both under target and have the longest waits. Food assistance answers 95% of requests within two days.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>What to notice</h2>
+    <ul style="margin:14px 0 0 1.1em;max-width:70ch">
+      <li><strong>The answer comes first.</strong> Each dashboard opens with a plain sentence, so a board member who reads nothing else still knows where things stand.</li>
+      <li style="margin-top:10px"><strong>Every number has something to compare it to.</strong> A goal, a target or last year.</li>
+      <li style="margin-top:10px"><strong>It points at what needs attention.</strong> A dashboard that only reports is a spreadsheet with colors.</li>
+      <li style="margin-top:10px"><strong>Nobody builds it by hand.</strong> A dashboard built for you refreshes from the systems you already use.</li>
+    </ul>
+    <div class="actions" style="margin-top:24px"><a class="btn" href="services.html#automate">See reporting and dashboards</a><a class="btn quiet" href="contact.html" data-dock="message">Tell us what you need to see</a></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Lumen Solutions LLC. Southwest Ohio. Keeping the lights on.</p>
+    <ul>
+      <li><a href="mailto:hello@lumensolutions.co">Email</a></li>
+      <li><a href="https://www.linkedin.com/company/lumen-solutions-llc/" rel="noopener">Lumen on LinkedIn</a></li>
+      <li><a href="https://www.linkedin.com/in/richardmwherry/" rel="noopener">Richard on LinkedIn</a></li>
+      <li><a href="chat.html">Contact Lumen</a></li>
+      <li><a href="about-lumen.html">About Lumen, the AI</a></li>
+      <li><a href="play.html">Prism</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="dock" id="dock">
+  <div class="dock-panel" id="dock-panel" role="dialog" aria-labelledby="dock-title" hidden>
+    <div class="dock-head"><h2 id="dock-title">Contact Lumen</h2><button type="button" class="dock-close" id="dock-close">Close</button></div>
+    <div class="dock-view" data-view="chat" data-title="Contact Lumen, our AI assistant" hidden><iframe title="Chat with Lumen, our AI assistant" data-src="chat.html?embed=1"></iframe></div>
+    <div class="dock-view" data-view="message" data-title="Contact Richard" hidden><form name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company-site">
+        <input type="hidden" name="form-name" value="contact">
+        <p class="hp"><label>Leave this empty <input type="text" name="company-site" tabindex="-1" autocomplete="off"></label></p>
+        <p class="dock-note">A few sentences is plenty. You don't need to know what to ask for. We reply within one business day, and the first conversation is free.</p>
+        <div class="field"><label for="dock-name">Your name</label><input id="dock-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="dock-email">Email</label><input id="dock-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="dock-msg">What's going on?</label><textarea id="dock-msg" name="message" required></textarea></div>
+        <button class="btn" type="submit">Send message</button>
+      </form></div>
+  </div>
+  <div class="dock-bar">
+    <button type="button" class="dock-btn" data-dock="chat" aria-expanded="false" aria-controls="dock-panel">Contact Lumen</button>
+    <button type="button" class="dock-btn primary" data-dock="message" aria-expanded="false" aria-controls="dock-panel">Contact Richard</button>
+  </div>
+</div>
+</body>
+</html>
