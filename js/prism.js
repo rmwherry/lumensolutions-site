@@ -1,6 +1,6 @@
 /* Prism — an original arcade game for lumensolutions.co.
    Fly a small prism through a drifting crystal field. Clear crystals split into
-   coloured shards; breaking shards of one colour in a row builds a multiplier.
+   colored shards; breaking shards of one color in a row builds a multiplier.
    Plain JavaScript, no libraries. Nothing is sent anywhere. */
 
 (function () {
@@ -586,7 +586,7 @@
       emblem(W / 2, ty - 70 * k, k);
       centre('PRISM', ty + 14 * k, narrow ? 50 : 76, CLEAR, 700, '0.32em');
       ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillStyle = CLEAR; ctx.globalAlpha = 0.82; font(narrow ? 15 : 17, 400);
-      var ny = wrapText('Clear crystals split into coloured shards. Break one colour in a row to multiply your score.', W / 2, ty + 62 * k, textW, narrow ? 21 : 24);
+      var ny = wrapText('Clear crystals split into colored shards. Break one color in a row to multiply your score.', W / 2, ty + 62 * k, textW, narrow ? 21 : 24);
       ctx.globalAlpha = 0.6; font(13, 400);
       ny = wrapText(touch ? 'Use the buttons to turn, thrust and fire.' : 'Arrows or A / D turn, Up or W thrusts, Space fires. P pauses, M mutes.', W / 2, ny + 10, textW, 19);
       ctx.globalAlpha = 1;
