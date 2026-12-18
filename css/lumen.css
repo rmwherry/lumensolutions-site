@@ -425,3 +425,16 @@ td { border-bottom: 1px solid var(--rule); padding: 9px 12px 9px 0; vertical-ali
 
 .lesson [hidden] { display: none; }
 @media (max-width: 480px) { .about-head { gap: 16px; } .about-head img { width: 80px; height: 80px; } }
+
+/* Services path and contact steps */
+.path { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; margin-top: 32px; border-top: 2px solid var(--ink); }
+.path li { padding: 16px 0 4px; }
+.path b { display: block; font-size: 0.9rem; font-weight: 600; color: var(--blue); }
+.path h3 { margin: 4px 0 6px; }
+.path p { font-size: 1rem; }
+.aside .next { margin: 0 0 0 1.2em; font-size: 1.02rem; }
+.aside .next li + li { margin-top: 6px; }
+.aside ol + h3 { margin-top: 24px; }
+.facts-list strong { color: var(--ink); }
+@media (max-width: 860px) { .path { grid-template-columns: 1fr; } .path li + li { border-top: 1px solid var(--rule); } }
+.facts-list dd { white-space: nowrap; }
