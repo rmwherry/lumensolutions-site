@@ -332,7 +332,7 @@
       gap: 'AI: your staff are likely using AI already, without an approved tool, a written policy or training.',
       fix: 'We set up one approved AI assistant, write a policy your staff will read, and train everyone to use it safely.',
       ok: 'AI: you have an approved tool and a policy in place.' },
-    { keys: ['auto1', 'auto2'], name: 'Automation, chatbots, reporting and dashboards', href: 'services.html#automate',
+    { keys: ['auto1', 'auto2'], name: 'Automation, assistants, reporting and dashboards', href: 'services.html#automate',
       gap: 'Manual work: staff hours are going into retyping and reports that a small tool could handle.',
       fix: 'We build a small tool that does the repeated work for you, starting with the task that costs the most time.',
       ok: 'Manual work: your systems and reports mostly run themselves.' },
