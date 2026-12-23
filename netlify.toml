@@ -5,6 +5,11 @@
   node_bundler = "esbuild"
 
 [[redirects]]
+  from = "/demo-handbook.html"
+  to = "/services.html#see-it-work"
+  status = 301
+
+[[redirects]]
   from = "/resume.html"
   to = "/about-richard.html"
   status = 301
